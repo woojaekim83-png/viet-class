@@ -32,10 +32,11 @@ def read_vocab(path):
             "vi": vi,
             "hn": _s(ws.cell(r, 3).value),
             "hcm": _s(ws.cell(r, 4).value),
-            "means": [m for m in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if m],
+            # '성조 평평함' 같은 성조 설명은 뜻이 아니므로 뜻에서 빼고 메모로 옮김
+            "means": [m for m in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if m and not m.startswith("성조")],
             "ex": _s(ws.cell(r, 8).value),
             "exKo": _s(ws.cell(r, 9).value),
-            "note": _s(ws.cell(r, 10).value),
+            "note": " · ".join(x for x in [_s(ws.cell(r, 10).value)] + [t for t in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if t.startswith("성조")] if x),
             "fixed": fixed,
         })
     return out

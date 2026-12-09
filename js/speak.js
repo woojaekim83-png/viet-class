@@ -1,4 +1,5 @@
 // 발음 재생: 미리 만든 mp3(Microsoft 신경망 음성) → 실패하면 브라우저 베트남어 음성 → 그것도 없으면 조용히 무시
+import { store } from './store.js';
 let current = null;
 
 function browserSpeak(text, slow) {
@@ -28,9 +29,12 @@ export function playFile(file, text, slow = false) {
   });
 }
 
+// 지역(북부/남부)에 맞는 음성 선택. 남부 음성 파일(audioS·exAudioS)이 없으면 북부 음성으로 재생
 // which: 'word' | 'ex'
 export function speak(item, { which = 'word', slow = false } = {}) {
-  return which === 'ex' ? playFile(item.exAudio, item.ex, slow) : playFile(item.audio, item.say || item.vi, slow);
+  const south = store.get('region', 'north') === 'south';
+  if (which === 'ex') return playFile((south && item.exAudioS) || item.exAudio, item.ex, slow);
+  return playFile((south && item.audioS) || item.audio, item.say || item.vi, slow);
 }
 
 if (window.speechSynthesis) window.speechSynthesis.getVoices(); // 목록 미리 불러오기

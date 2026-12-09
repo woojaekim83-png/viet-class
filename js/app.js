@@ -5,6 +5,8 @@ import * as learn from './learn.js';
 import * as quiz from './quiz.js';
 import * as games from './games.js';
 import * as board from './board.js';
+import { API } from './config.js';
+import { deviceId } from './store.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const gtUrl = text => 'https://translate.google.com/?sl=vi&tl=ko&op=translate&text=' + encodeURIComponent(text);
@@ -33,7 +35,70 @@ function stats() {
 function updateHeader() {
   const s = stats();
   document.getElementById('hdr-stats').innerHTML =
-    `<span class="pill" title="연속 학습일">🔥 ${s.streak}</span><span class="pill" title="이번 주 XP">⭐ ${s.weekXp}</span>`;
+    `<button class="pill" data-tip="🔥 연속 학습 ${s.streak}일째 (오늘 포함, 하루라도 빠지면 0부터)">🔥 ${s.streak}일</button><button class="pill" data-tip="⭐ 이번 주 XP ${s.weekXp}점 (퀴즈·게임 점수, 월요일에 0으로 시작)">⭐ ${s.weekXp}</button>`;
+  const nick = store.get('nick');
+  const el = document.getElementById('hdr-nick');
+  el.textContent = nick || '';
+  el.hidden = !nick;
+}
+
+document.getElementById('hdr-stats').addEventListener('click', e => {
+  const b = e.target.closest('[data-tip]');
+  if (b) toast(b.dataset.tip);
+});
+// 구글 번역: 화면에서 글자를 선택하고 누르면 그 글자를, 아니면 빈 번역창을 엽니다
+document.getElementById('gt').addEventListener('click', () => {
+  const sel = String(window.getSelection() || '').trim();
+  window.open(gtUrl(sel), '_blank', 'noopener');
+});
+
+// 처음 열었을 때 닉네임·지역을 정하는 환영 화면
+function welcome() {
+  return new Promise(resolve => {
+    const box = document.getElementById('welcome');
+    let region = store.get('region', 'north');
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="wl-card">
+        <img src="icon-192.png" alt="">
+        <h2>우리반 베트남어에 오신 걸 환영해요 👋</h2>
+        <p class="muted">순위표와 상단에 보일 <b>닉네임</b>을 정해 주세요. 실명은 받지 않아요.</p>
+        <input type="text" id="wl-nick" maxlength="12" placeholder="닉네임 (2~12자)" autocomplete="off">
+        <p class="muted" style="margin:14px 0 6px">어느 지역 발음으로 공부할까요? (나중에 바꿀 수 있어요)</p>
+        <div class="seg" id="wl-rg">
+          <button data-r="north" class="${region === 'north' ? 'on' : ''}">북부 · 하노이</button>
+          <button data-r="south" class="${region === 'south' ? 'on' : ''}">남부 · 호치민</button>
+        </div>
+        <button class="btn block" id="wl-ok" style="margin-top:16px">시작하기</button>
+        <p class="wl-err" id="wl-err"></p>
+      </div>`;
+    box.querySelector('#wl-rg').addEventListener('click', e => {
+      const b = e.target.closest('[data-r]'); if (!b) return;
+      region = b.dataset.r;
+      box.querySelectorAll('#wl-rg button').forEach(x => x.classList.toggle('on', x === b));
+    });
+    const ok = box.querySelector('#wl-ok'), err = box.querySelector('#wl-err');
+    ok.addEventListener('click', async () => {
+      const nickname = box.querySelector('#wl-nick').value.trim();
+      if ([...nickname].length < 2) { err.textContent = '닉네임은 2자 이상으로 정해 주세요'; return; }
+      ok.disabled = true; err.textContent = '';
+      try {
+        const res = await fetch(API + '/api/nickname', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId: deviceId(), nickname }),
+        });
+        const data = await res.json();
+        if (!res.ok) { err.textContent = data.error || '닉네임을 저장하지 못했어요'; ok.disabled = false; return; }
+        store.set('nick', data.nick);
+        store.set('region', region);
+        box.hidden = true; box.innerHTML = '';
+        resolve();
+      } catch {
+        err.textContent = '서버에 연결할 수 없어요. 인터넷을 확인하고 다시 눌러 주세요';
+        ok.disabled = false;
+      }
+    });
+  });
 }
 
 function touchDay() {
@@ -107,6 +172,7 @@ async function start() {
   await minWait;
   splash.classList.add('hide');
   setTimeout(() => splash.remove(), 500);
+  if (!store.get('nick')) await welcome();
   updateHeader();
   if (ctx.words.length) go(location.hash.slice(1) || 'learn');
   board.flush();

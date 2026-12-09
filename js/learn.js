@@ -1,8 +1,7 @@
 import { strip, shuffle } from './core.js';
 
 const FILTERS = [
-  ['all', '전체'], ['word', '단어'], ['expr', '표현·문법'], ['extra', '⭐ 학습 외 중요표현'],
-  ['new', '🆕 최근 추가'], ['todo', '안 외운 것'], ['wrong', '❌ 오답노트'],
+  ['new', '🆕', '최근'], ['todo', '☐', '안 외움'], ['all', '📚', '전체'], ['scrap', '🔖', '스크랩'],
 ];
 let state = { q: '', f: 'all', mode: 'list', idx: 0, shown: 60, order: null };
 const flashList = ctx => { const l = filterWords(ctx); return state.order ? l.sort((a, b) => state.order.get(a.id) - state.order.get(b.id)) : l; };
@@ -27,6 +26,7 @@ export function filterWords(ctx) {
       case 'new': if (w.added < cut || w.added === '2026-12-01') return false; break;
       case 'todo': if (known[w.id]) return false; break;
       case 'wrong': if (!wrong[w.id]) return false; break;
+      case 'scrap': if (!ctx.store.get('scrap', {})[w.id]) return false; break;
     }
     if (!q) return true;
     return [w.vi, w.means.join(' '), w.ex, w.exKo, w.hn].some(s => strip(s).includes(q));
@@ -42,33 +42,34 @@ function tags(w, ctx, cut) {
   return t ? `<div>${t}</div>` : '';
 }
 
+const pronHtml = (w, region) => `
+  <span class="rg ${region === 'north' ? 'on' : ''}">하노이</span> <b>${w.hn}</b>
+  <span class="rg ${region === 'south' ? 'on' : ''}">호치민</span> <b>${w.hcm}</b>`;
+
 export function cardHtml(w, ctx, cut, known) {
-  const { esc, gtUrl } = ctx;
+  const { esc } = ctx;
+  const scrap = ctx.store.get('scrap', {});
+  const region = ctx.store.get('region', 'north');
   const ex = w.ex ? `
     <div class="w-ex">
+      <div class="ex-text"><div class="vi">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div>
       <div class="ex-acts"><button class="icon-btn" data-act="ex" aria-label="예문 듣기">🔊</button><button class="icon-btn" data-act="exslow" aria-label="예문 천천히 듣기">🐢</button></div>
-      <div><div class="vi">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div>
-      <a class="icon-btn g" href="${gtUrl(w.ex)}" target="_blank" rel="noopener" aria-label="예문 구글 번역">G</a>
     </div>` : '';
   return `
   <div class="card ${w.extra ? 'extra' : ''} ${known[w.id] ? 'known' : ''}" data-id="${esc(w.id)}">
     <div class="w-head">
-      <div style="flex:1">${tags(w, ctx, cut)}
-        <div class="w-vi">${esc(w.vi)}</div>
-        <div class="w-pron">하노이 <b>${esc(w.hn)}</b> · 호치민 <b>${esc(w.hcm)}</b></div>
+      <div class="w-main">${tags(w, ctx, cut)}
+        <div class="w-line"><span class="w-vi">${esc(w.vi)}</span><span class="w-mean">${esc(w.means.join(' · '))}</span></div>
+        <div class="w-pron">${pronHtml(w, region)}</div>
       </div>
       <div class="w-acts">
         <button class="icon-btn" data-act="say" aria-label="발음 듣기">🔊</button>
-        <a class="icon-btn g" href="${gtUrl(w.say || w.vi)}" target="_blank" rel="noopener" aria-label="구글 번역">G</a>
+        <button class="icon-btn ${scrap[w.id] ? 'on' : ''}" data-act="scrap" aria-label="스크랩">${scrap[w.id] ? '🔖' : '🏷️'}</button>
+        <button class="icon-btn ${known[w.id] ? 'on' : ''}" data-act="known" aria-label="외웠어요">✓</button>
       </div>
     </div>
-    <div class="w-mean">${esc(w.means.join(' · '))}</div>
     ${ex}
     ${w.note ? `<div class="w-note">💡 ${esc(w.note)}</div>` : ''}
-    <div class="row between" style="margin-top:10px">
-      <span class="muted">${w.extra ? '학습 외 중요표현' : '수업 단어'}</span>
-      <button class="icon-btn ${known[w.id] ? 'on' : ''}" data-act="known">${known[w.id] ? '✓ 외웠어요' : '외웠어요?'}</button>
-    </div>
   </div>`;
 }
 
@@ -89,13 +90,13 @@ function renderFlash(box, ctx) {
   const w = list[state.idx];
   const { esc } = ctx;
   box.innerHTML = `
-    <div class="row between muted"><span>${state.idx + 1} / ${list.length}</span><button class="icon-btn" data-act="shuffle">🔀 섞기</button></div>
+    <div class="row between muted"><span>${state.idx + 1} / ${list.length}</span><span><button class="icon-btn ${ctx.store.get('scrap', {})[w.id] ? 'on' : ''}" data-act="scrap">${ctx.store.get('scrap', {})[w.id] ? '🔖' : '🏷️'}</button> <button class="icon-btn" data-act="shuffle">🔀</button></span></div>
     <div class="flash" data-act="flip">
       <div class="flash-in">
         <div class="face front"><div class="big">${esc(w.vi)}</div><div class="muted" style="margin-top:10px">눌러서 뜻 보기</div></div>
         <div class="face back">
           <div class="big" style="font-size:26px">${esc(w.means.join(' · '))}</div>
-          <div class="w-pron" style="margin-top:8px">하노이 <b>${esc(w.hn)}</b> · 호치민 <b>${esc(w.hcm)}</b></div>
+          <div class="w-pron" style="margin-top:8px">${pronHtml(w, ctx.store.get('region', 'north'))}</div>
           ${w.ex ? `<div style="margin-top:14px">${esc(w.ex)}<div class="muted">${esc(w.exKo)}</div></div>` : ''}
         </div>
       </div>
@@ -113,12 +114,12 @@ function renderFlash(box, ctx) {
 export function render(root, ctx) {
   root.innerHTML = `
     <input type="search" id="q" placeholder="베트남어·한국어 검색 (성조 없이도 됨: bat dau)" value="${ctx.esc(state.q)}">
-    <div class="chips" id="chips">${FILTERS.map(([k, l]) => `<button class="chip ${state.f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-    <div class="row between" style="margin-bottom:8px">
-      <div class="chips" style="padding:0">
-        <button class="chip ${state.mode === 'list' ? 'on' : ''}" data-mode="list">📋 목록</button>
-        <button class="chip ${state.mode === 'flash' ? 'on' : ''}" data-mode="flash">🃏 카드 넘기기</button>
-      </div>
+    <div class="chips icons" id="chips">${FILTERS.map(([k, i, l]) => `<button class="chip ${state.f === k ? 'on' : ''}" data-f="${k}"><span>${i}</span>${l}</button>`).join('')}
+      <i class="sep"></i>
+      <button class="chip ${state.mode === 'list' ? 'on' : ''}" data-mode="list"><span>📋</span>목록</button>
+      <button class="chip ${state.mode === 'flash' ? 'on' : ''}" data-mode="flash"><span>🃏</span>카드</button>
+      <i class="sep"></i>
+      <button class="chip" id="rgn"><span>📍</span>${ctx.store.get('region', 'north') === 'south' ? '남부' : '북부'}</button>
     </div>
     <div id="lbox"></div>`;
   const box = root.querySelector('#lbox');
@@ -126,6 +127,13 @@ export function render(root, ctx) {
   draw();
 
   root.querySelector('#q').addEventListener('input', e => { state.q = e.target.value; state.shown = 60; state.idx = 0; draw(); });
+  root.querySelector('#rgn').addEventListener('click', e => {
+    const south = ctx.store.get('region', 'north') !== 'south';
+    ctx.store.set('region', south ? 'south' : 'north');
+    e.currentTarget.innerHTML = '<span>📍</span>' + (south ? '남부' : '북부');
+    ctx.toast(south ? '남부(호치민) 기준으로 바꿨어요' : '북부(하노이) 기준으로 바꿨어요');
+    draw();
+  });
   root.querySelector('#chips').addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (!b) return;
     state.f = b.dataset.f; state.shown = 60; state.idx = 0;
@@ -154,7 +162,14 @@ export function render(root, ctx) {
         ctx.store.set('known', known);
         card.classList.toggle('known', !!known[w.id]);
         b.classList.toggle('on', !!known[w.id]);
-        b.textContent = known[w.id] ? '✓ 외웠어요' : '외웠어요?';
+        break;
+      }
+      case 'scrap': {
+        const scrap = ctx.store.get('scrap', {});
+        if (scrap[w.id]) delete scrap[w.id]; else scrap[w.id] = 1;
+        ctx.store.set('scrap', scrap);
+        ctx.toast(scrap[w.id] ? '스크랩했어요 🔖' : '스크랩을 뺐어요');
+        draw();
         break;
       }
       case 'more': state.shown += 60; draw(); break;

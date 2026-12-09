@@ -6,7 +6,7 @@ const TYPES = [
   ['ex2ko', '📝 예문 해석', '예문을 읽고 알맞은 해석 고르기', 't-mint'],
 ];
 const RANGES = [
-  ['all', '전체'], ['new', '🆕 최근 추가'], ['due', '⏰ 복습할 단어'], ['wrong', '❌ 오답노트'], ['extra', '⭐ 중요표현'],
+  ['all', '전체'], ['new', '🆕 최근 추가'], ['due', '⏰ 복습할 단어'], ['wrong', '❌ 오답노트'], ['extra', '⭐ 중요표현'], ['scrap', '🔖 스크랩'],
 ];
 const N = 10;
 let range = 'all';
@@ -16,6 +16,7 @@ export function rangeItems(ctx, key) {
   if (key === 'wrong') { const w = ctx.store.get('wrong', {}); return W.filter(x => w[x.id]); }
   if (key === 'due') { const s = ctx.store.get('srs', {}), now = Date.now(); return W.filter(x => s[x.id] && s[x.id].due <= now); }
   if (key === 'extra') return W.filter(x => x.extra);
+  if (key === 'scrap') { const sc = ctx.store.get('scrap', {}); return W.filter(x => sc[x.id]); }
   if (key === 'new') {
     const latest = W.reduce((m, w) => (w.added > m ? w.added : m), '');
     const d = new Date(latest + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 13);
