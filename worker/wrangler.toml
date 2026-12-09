@@ -1,0 +1,12 @@
+# 우리반 베트남어 순위표 서버 — 배포: (viet-class/worker 폴더에서) npx wrangler deploy
+name = "viet-class-board"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 * * * *"]   # 매시 정각 순위 스냅샷 (명예의 전당 포함)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "viet-class-board"
+database_id = "7580fb10-be9c-439d-bcaa-b00bd0e21932"

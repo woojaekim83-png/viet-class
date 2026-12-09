@@ -1,0 +1,7 @@
+.superpowers/
+__pycache__/
+.pytest_cache/
+node_modules/
+worker/.wrangler/
+audio/*.part
+.wrangler/
