@@ -46,7 +46,7 @@ export function cardHtml(w, ctx, cut, known) {
   const { esc, gtUrl } = ctx;
   const ex = w.ex ? `
     <div class="w-ex">
-      <button class="icon-btn" data-act="ex" aria-label="예문 듣기">🔊</button>
+      <div class="ex-acts"><button class="icon-btn" data-act="ex" aria-label="예문 듣기">🔊</button><button class="icon-btn" data-act="exslow" aria-label="예문 천천히 듣기">🐢</button></div>
       <div><div class="vi">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div>
       <a class="icon-btn g" href="${gtUrl(w.ex)}" target="_blank" rel="noopener" aria-label="예문 구글 번역">G</a>
     </div>` : '';
@@ -59,7 +59,6 @@ export function cardHtml(w, ctx, cut, known) {
       </div>
       <div class="w-acts">
         <button class="icon-btn" data-act="say" aria-label="발음 듣기">🔊</button>
-        <button class="icon-btn" data-act="slow" aria-label="천천히 듣기">🐢</button>
         <a class="icon-btn g" href="${gtUrl(w.say || w.vi)}" target="_blank" rel="noopener" aria-label="구글 번역">G</a>
       </div>
     </div>
@@ -104,7 +103,7 @@ function renderFlash(box, ctx) {
     <div class="row center" style="gap:8px">
       <button class="btn sec" data-act="prev">◀ 이전</button>
       <button class="icon-btn" data-act="fsay" style="height:42px;width:48px">🔊</button>
-      ${w.ex ? '<button class="icon-btn" data-act="fex" style="height:42px">예문🔊</button>' : ''}
+      ${w.ex ? '<button class="icon-btn" data-act="fex" style="height:42px">예문🔊</button><button class="icon-btn" data-act="fexslow" style="height:42px" aria-label="예문 천천히 듣기">🐢</button>' : ''}
       <button class="btn" data-act="next">다음 ▶</button>
     </div>`;
   box.dataset.id = w.id;
@@ -147,7 +146,7 @@ export function render(root, ctx) {
     const w = card ? byId(card.dataset.id) : byId(box.dataset.id);
     switch (act) {
       case 'say': ctx.speak(w); break;
-      case 'slow': ctx.speak(w, { slow: true }); break;
+      case 'exslow': ctx.speak(w, { which: 'ex', slow: true }); break;
       case 'ex': ctx.speak(w, { which: 'ex' }); break;
       case 'known': {
         const known = ctx.store.get('known', {});
@@ -164,6 +163,7 @@ export function render(root, ctx) {
       case 'next': { const n = filterWords(ctx).length; state.idx = (state.idx + 1) % n; draw(); break; }
       case 'fsay': ctx.speak(w); break;
       case 'fex': ctx.speak(w, { which: 'ex' }); break;
+      case 'fexslow': ctx.speak(w, { which: 'ex', slow: true }); break;
       case 'shuffle': {
         state.order = new Map(shuffle(ctx.words.map(x => x.id)).map((id, i) => [id, i]));
         state.idx = 0; draw(); break;
