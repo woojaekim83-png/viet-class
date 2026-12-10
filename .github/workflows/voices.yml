@@ -36,7 +36,7 @@ jobs:
 
       - name: 패키지 설치 (v-tts, CPU torch)
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install openpyxl lameenc soundfile numpy huggingface_hub
           git clone --depth 1 --branch dev https://github.com/tronghieuit/v-tts "$RUNNER_TEMP/v-tts-src"
           pip install "$RUNNER_TEMP/v-tts-src"
