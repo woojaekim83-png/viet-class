@@ -64,8 +64,6 @@ function welcome() {
         <h2>26하 내정발령에 오신 걸 환영해요 👋</h2>
         <p class="muted">순위표와 상단에 보일 <b>닉네임</b>을 정해 주세요. 실명은 받지 않아요.</p>
         <input type="text" id="wl-nick" maxlength="12" placeholder="닉네임 (2~12자)" autocomplete="off">
-        <input type="tel" id="wl-pin" maxlength="6" inputmode="numeric" placeholder="이어받기 코드 (숫자 6자리)" autocomplete="off" style="margin-top:8px">
-        <p class="muted" style="margin:6px 0 0;font-size:12px">🔑 폰을 바꾸거나 다른 브라우저로 열 때 <b>같은 닉네임 + 이 코드</b>를 입력하면 점수가 그대로 이어져요. 꼭 기억해 두세요.</p>
         <p class="muted" style="margin:14px 0 6px">어느 지역 발음으로 공부할까요? (나중에 바꿀 수 있어요)</p>
         <div class="seg" id="wl-rg">
           <button data-r="north" class="${region === 'north' ? 'on' : ''}">북부 · 하노이</button>
@@ -82,22 +80,17 @@ function welcome() {
     const ok = box.querySelector('#wl-ok'), err = box.querySelector('#wl-err');
     ok.addEventListener('click', async () => {
       const nickname = box.querySelector('#wl-nick').value.trim();
-      const pin = box.querySelector('#wl-pin').value.trim();
       if ([...nickname].length < 2) { err.textContent = '닉네임은 2자 이상으로 정해 주세요'; return; }
-      if (!/^\d{6}$/.test(pin)) { err.textContent = '이어받기 코드는 숫자 6자리로 정해 주세요'; return; }
       ok.disabled = true; err.textContent = '';
       try {
         const res = await fetch(API + '/api/nickname', {
           method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deviceId: deviceId(), nickname, pin }),
+          body: JSON.stringify({ deviceId: deviceId(), nickname }),
         });
         const data = await res.json();
         if (!res.ok) { err.textContent = data.error || '닉네임을 저장하지 못했어요'; ok.disabled = false; return; }
-        if (data.device) store.set('device', data.device); // 이어받기: 원래 기기 번호를 가져옴
         store.set('nick', data.nick);
-        store.set('pinSet', 1);
         store.set('region', region);
-        if (data.resumed) toast(`${data.nick} 님, 점수를 이어받았어요!`);
         box.hidden = true; box.innerHTML = '';
         resolve();
       } catch {

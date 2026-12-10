@@ -30,6 +30,3 @@ export function cleanXp(x) {
 export function nextHour(ts) {
   return Math.floor(ts / 3600000) * 3600000 + 3600000;
 }
-
-// 이어받기 코드: 숫자 6자리
-export function validPin(p) { return typeof p === 'string' && /^\d{6}$/.test(p); }
