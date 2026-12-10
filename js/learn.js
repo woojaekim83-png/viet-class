@@ -1,4 +1,4 @@
-import { strip, shuffle } from './core.js';
+import { strip, shuffle, vnToday } from './core.js';
 
 const FILTERS = [
   ['all', '📚', '수업'], ['extra', '⭐', '수업외'], ['scrap', '🔖', '스크랩'],
@@ -14,12 +14,16 @@ function recentCut(words) {
   return d.toISOString().slice(0, 10);
 }
 
+// 날짜(베트남 시간)가 바뀌면 순서가 바뀌고, 같은 날에는 들어올 때마다 그대로 (꾸러미 안에서는 난이도 순서는 유지)
+const dayKey = (id, day) => { let h = 7; for (const c of day + id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const dayOrder = list => { const day = vnToday(); return list.slice().sort((a, b) => (state.f === 'extra' && state.pack ? a.lv - b.lv : 0) || dayKey(a.id, day) - dayKey(b.id, day)); };
+
 export function filterWords(ctx) {
   const known = ctx.store.get('known', {});
   const wrong = ctx.store.get('wrong', {});
   const cut = recentCut(ctx.words);
   const q = strip(state.q);
-  return ctx.words.filter(w => {
+  return dayOrder(ctx.words.filter(w => {
     switch (state.f) {
       case 'word': if (w.kind !== 'word' || w.extra) return false; break;
       case 'expr': if (w.kind === 'word') return false; break;
@@ -32,7 +36,7 @@ export function filterWords(ctx) {
     }
     if (!q) return true;
     return [w.vi, w.means.join(' '), w.ex, w.exKo, w.hn].some(s => strip(s).includes(q));
-  });
+  }));
 }
 
 function tags(w, ctx, cut) {
