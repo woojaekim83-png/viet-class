@@ -114,14 +114,16 @@ function memory(root, ctx) {
   }
   const cards = shuffle(picked.flatMap(w => [{ id: w.id, side: 'vi', label: w.vi, w }, { id: w.id, side: 'ko', label: w.means[0], w }]));
   let open = [], done = 0, miss = 0, busy = false;
+  const flips = cards.map(() => 0); // 카드별로 지금까지 뒤집은 횟수
   const t0 = Date.now();
   root.innerHTML = backBar('🃏 짝맞추기', '<span id="mm">실수 0</span>') +
-    `<p class="muted">베트남어 카드(흰색)와 뜻 카드(주황)를 짝지어 보세요.</p>
+    `<p class="muted">베트남어 카드(흰색)와 뜻 카드(주황)를 짝지어 보세요. 처음 뒤집는 카드는 틀려도 실수가 아니에요. 한 번 본 카드를 다시 뒤집었는데 짝이 틀리면 실수예요.</p>
     <div class="mem">${cards.map((c, i) => `<button class="mcard ${c.side}" data-i="${i}"><span class="q">?</span></button>`).join('')}</div>`;
   root.onclick = e => {
     if (e.target.closest('[data-back]')) { root.onclick = null; return menu(root, ctx); }
     const b = e.target.closest('.mcard'); if (!b || busy || b.classList.contains('open') || b.classList.contains('done')) return;
     const c = cards[+b.dataset.i];
+    flips[+b.dataset.i]++;
     b.classList.add('open'); b.textContent = c.label;
     if (c.side === 'vi') ctx.speak(c.w);
     open.push([b, c]);
@@ -136,7 +138,9 @@ function memory(root, ctx) {
         later(() => endScreen(root, ctx, '짝맞추기', `<p>${sec}초 · 실수 ${miss}번</p>`, xp, () => memory(root, ctx)), 500);
       }
     } else {
-      miss++; busy = true;
+      busy = true;
+      // 처음 뒤집어 보는 카드끼리의 불일치는 실수가 아님. 이미 한 번 본 카드(두 번째 이상 뒤집음)가 짝을 못 맞추면 실수
+      if ([b1, b2].some(x => flips[+x.dataset.i] >= 2)) miss++;
       root.querySelector('#mm').textContent = '실수 ' + miss;
       later(() => { [b1, b2].forEach(x => { x.classList.remove('open'); x.innerHTML = '<span class="q">?</span>'; }); busy = false; }, 900);
     }
