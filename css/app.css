@@ -239,3 +239,17 @@ input:focus { outline: 2px solid var(--primary); border-color: transparent; }
 .opt .choice.ok { background: var(--mint); border-color: var(--ok); }
 .opt .choice.bad { background: var(--rose); border-color: var(--bad); }
 .opt .choice:disabled { color: var(--ink); opacity: 1; }
+
+/* 수업외 꾸러미 */
+.pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pack { border: 1px solid var(--hairline); background: var(--canvas); border-radius: var(--r-lg); padding: 14px; text-align: left; color: var(--ink); display: flex; flex-direction: column; gap: 3px; }
+.pack:nth-child(6n+1) { background: var(--peach); } .pack:nth-child(6n+2) { background: var(--sky); } .pack:nth-child(6n+3) { background: var(--mint); }
+.pack:nth-child(6n+4) { background: var(--lavender); } .pack:nth-child(6n+5) { background: var(--rose); } .pack:nth-child(6n) { background: var(--yellow); }
+.pack .pk-ic { font-size: 28px; } .pack b { font-size: 16px; } .pack small { color: var(--slate); font-size: 12.5px; line-height: 1.35; }
+.pack .pk-n { margin-top: 4px; font-size: 12px; color: var(--steel); font-weight: 600; }
+.pack-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.pack-head b { font-size: 17px; }
+.lvh { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 8px; font-size: 15px; }
+.lvh small { font-size: 12px; font-weight: 400; color: var(--steel); }
+.tag.lv1 { background: var(--mint); color: #1f7a45; } .tag.lv2 { background: var(--sky); color: #1a5a9a; } .tag.lv3 { background: var(--lavender); color: #4a3a9c; }
+@media (min-width: 600px) { .pack-grid { grid-template-columns: repeat(3, 1fr); } }

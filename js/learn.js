@@ -3,7 +3,8 @@ import { strip, shuffle } from './core.js';
 const FILTERS = [
   ['all', '📚', '수업'], ['extra', '⭐', '수업외'], ['scrap', '🔖', '스크랩'],
 ];
-let state = { q: '', f: 'all', mode: 'list', idx: 0, shown: 60, order: null };
+let state = { q: '', f: 'all', mode: 'list', idx: 0, shown: 60, order: null, pack: null };
+const LV = { 1: ['기초', '가장 쉽고 기본적인 표현부터'], 2: ['중급', '조금 더 길고 구체적인 표현'], 3: ['심화', '상황이 복잡할 때 쓰는 표현'] };
 const flashList = ctx => { const l = filterWords(ctx); return state.order ? l.sort((a, b) => state.order.get(a.id) - state.order.get(b.id)) : l; };
 
 function recentCut(words) {
@@ -22,7 +23,8 @@ export function filterWords(ctx) {
     switch (state.f) {
       case 'word': if (w.kind !== 'word' || w.extra) return false; break;
       case 'expr': if (w.kind === 'word') return false; break;
-      case 'extra': if (!w.extra) return false; break;
+      case 'all': if (w.extra) return false; break; // 수업 단어
+      case 'extra': if (!w.extra || (state.pack && w.pack !== state.pack)) return false; break; // 수업외 표현(꾸러미)
       case 'new': if (w.added < cut || w.added === '2026-12-01') return false; break;
       case 'todo': if (known[w.id]) return false; break;
       case 'wrong': if (!wrong[w.id]) return false; break;
@@ -35,7 +37,11 @@ export function filterWords(ctx) {
 
 function tags(w, ctx, cut) {
   let t = '';
-  if (w.extra) t += '<span class="tag star">⭐ 중요표현</span>';
+  if (w.extra) {
+    if (w.lv) t += `<span class="tag lv${w.lv}">${LV[w.lv][0]}</span>`;
+    const p = !state.pack && (ctx.packs || []).find(x => x.id === w.pack);
+    if (p) t += `<span class="tag star">${p.icon} ${p.name}</span>`;
+  }
   if (w.kind === 'grammar') t += '<span class="tag gram">문법</span>';
   if (w.kind === 'phrase') t += '<span class="tag phr">표현</span>';
   if (w.added >= cut && w.added !== '2026-12-01') t += '<span class="tag new">NEW</span>';
@@ -72,13 +78,36 @@ export function cardHtml(w, ctx, cut, known) {
   </div>`;
 }
 
+function packHead(ctx) {
+  const p = (ctx.packs || []).find(x => x.id === state.pack);
+  return p ? `<div class="pack-head"><button class="chip" data-act="packs">◀ 꾸러미</button><b>${p.icon} ${ctx.esc(p.name)}</b><span class="muted">${ctx.esc(p.desc)}</span></div>` : '';
+}
+
+function renderPacks(box, ctx) {
+  const scrap = ctx.store.get('scrap', {});
+  box.innerHTML = `<p class="muted">상황별 꾸러미를 고르면 <b>쉬운 표현부터</b> 차례로 나와요.</p>
+    <div class="pack-grid">${(ctx.packs || []).map(p => {
+      const its = ctx.words.filter(w => w.extra && w.pack === p.id);
+      const lv = [1, 2, 3].map(n => its.filter(w => w.lv === n).length);
+      return `<button class="pack" data-pack="${p.id}"><span class="pk-ic">${p.icon}</span><b>${ctx.esc(p.name)}</b>
+        <small>${ctx.esc(p.desc)}</small><span class="pk-n">${its.length}개 · 기초 ${lv[0]}</span></button>`;
+    }).join('')}</div>`;
+}
+
 function renderList(box, ctx) {
   const list = filterWords(ctx);
   const known = ctx.store.get('known', {});
   const cut = recentCut(ctx.words);
-  if (!list.length) { box.innerHTML = '<div class="empty">해당하는 단어가 없습니다.</div>'; return; }
-  box.innerHTML = `<p class="muted">${list.length}개</p>` +
-    list.slice(0, state.shown).map(w => cardHtml(w, ctx, cut, known)).join('') +
+  const head = state.f === 'extra' ? packHead(ctx) : '';
+  if (!list.length) { box.innerHTML = head + '<div class="empty">해당하는 단어가 없습니다.</div>'; return; }
+  const levels = state.f === 'extra' && state.pack && !state.q;
+  let last = 0;
+  const cards = list.slice(0, state.shown).map(w => {
+    let h = '';
+    if (levels && w.lv !== last) { last = w.lv; h = `<h3 class="lvh lv${w.lv}">${LV[w.lv][0]} <small>${LV[w.lv][1]}</small></h3>`; }
+    return h + cardHtml(w, ctx, cut, known);
+  }).join('');
+  box.innerHTML = head + `<p class="muted">${list.length}개</p>` + cards +
     (list.length > state.shown ? '<button class="btn sec block" data-act="more">더 보기</button>' : '');
 }
 
@@ -121,7 +150,10 @@ export function render(root, ctx) {
     </div>
     <div id="lbox"></div>`;
   const box = root.querySelector('#lbox');
-  const draw = () => (state.mode === 'list' ? renderList : renderFlash)(box, ctx);
+  const draw = () => {
+    if (state.mode === 'list' && state.f === 'extra' && !state.pack && !state.q) return renderPacks(box, ctx);
+    (state.mode === 'list' ? renderList : renderFlash)(box, ctx);
+  };
   draw();
 
   root.querySelector('#q').addEventListener('input', e => { state.q = e.target.value; state.shown = 60; state.idx = 0; draw(); });
@@ -134,7 +166,7 @@ export function render(root, ctx) {
   });
   root.querySelector('#chips').addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (!b) return;
-    state.f = b.dataset.f; state.shown = 60; state.idx = 0;
+    state.f = b.dataset.f; state.shown = 60; state.idx = 0; state.pack = null;
     root.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
     draw();
   });
@@ -146,6 +178,8 @@ export function render(root, ctx) {
 
   const byId = id => ctx.words.find(w => w.id === id);
   box.addEventListener('click', e => {
+    const pk = e.target.closest('[data-pack]');
+    if (pk) { state.pack = pk.dataset.pack; state.shown = 60; state.idx = 0; draw(); window.scrollTo(0, 0); return; }
     const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'A') return;
     const act = b.dataset.act;
     const card = b.closest('.card');
@@ -170,6 +204,7 @@ export function render(root, ctx) {
         draw();
         break;
       }
+      case 'packs': state.pack = null; state.idx = 0; draw(); break;
       case 'more': state.shown += 60; draw(); break;
       case 'flip': box.querySelector('.flash').classList.toggle('flip'); break;
       case 'prev': state.idx = Math.max(0, state.idx - 1); draw(); break;

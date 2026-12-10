@@ -1,62 +1,2390 @@
 [
-{"vi":"tài khoản","hn":"따이 코안","hcm":"따이 쾅","means":["계좌"],"ex":"Tôi muốn mở tài khoản ngân hàng.","exKo":"은행 계좌를 만들고 싶어요.","note":"mở = 열다, 개설하다"},
-{"vi":"chuyển khoản","hn":"쭈옌 코안","hcm":"쭈잉 쾅","means":["계좌이체"],"ex":"Anh chuyển khoản cho tôi nhé.","exKo":"저한테 계좌이체 해 주세요.","note":"베트남은 식당·시장도 QR 계좌이체가 흔함"},
-{"vi":"lãi suất","hn":"라이 쑤엇","hcm":"라이 숙","means":["이자율","금리"],"ex":"Lãi suất tiết kiệm bây giờ là bao nhiêu?","exKo":"지금 예금 금리가 얼마예요?","note":"tiết kiệm = 저축(예금)"},
-{"vi":"khoản vay","hn":"코안 바이","hcm":"쾅 야이","means":["대출"],"ex":"Khoản vay này lãi suất bao nhiêu?","exKo":"이 대출은 금리가 얼마예요?","note":"vay = 빌리다, cho vay = 빌려주다(대출해 주다)"},
-{"vi":"tiền gửi","hn":"띠엔 그이","hcm":"띠엉 그이","means":["예금"],"ex":"Khách hàng gửi tiền tiết kiệm 12 tháng.","exKo":"고객이 12개월 정기예금을 들었어요.","note":"gửi tiền = 돈을 맡기다(예금하다)"},
-{"vi":"chi nhánh","hn":"찌 냐잉","hcm":"찌 냔","means":["지점"],"ex":"Chi nhánh Hà Nội ở tầng 5.","exKo":"하노이 지점은 5층에 있어요.","note":"trụ sở chính = 본점(본사)"},
-{"vi":"khách hàng","hn":"카익 항","hcm":"캇 항","means":["고객"],"ex":"Hôm nay tôi gặp khách hàng doanh nghiệp.","exKo":"오늘 기업 고객을 만나요.","note":"doanh nghiệp = 기업, cá nhân = 개인"},
-{"vi":"hợp đồng","hn":"헙 동","hcm":"헙 동","means":["계약","계약서"],"ex":"Anh ký hợp đồng ở đây nhé.","exKo":"여기에 계약서 서명해 주세요.","note":"ký = 서명하다"},
-{"vi":"ký tên","hn":"끼 뗀","hcm":"끼 뗑","means":["서명하다"],"ex":"Xin anh ký tên vào đây.","exKo":"여기에 서명 부탁드립니다.","note":"vào đây = 여기에"},
-{"vi":"tỷ giá","hn":"띠 자","hcm":"띠 야","means":["환율"],"ex":"Tỷ giá hôm nay là bao nhiêu?","exKo":"오늘 환율이 얼마예요?","note":"đổi tiền = 환전하다"},
-{"vi":"ngoại tệ","hn":"응오아이 떼","hcm":"응오아이 떼","means":["외화"],"ex":"Tôi muốn đổi ngoại tệ.","exKo":"외화를 환전하고 싶어요.","note":"đô la Mỹ = 미국 달러, won Hàn Quốc = 원화"},
-{"vi":"số dư","hn":"쏘 즈","hcm":"소 유","means":["잔액"],"ex":"Số dư tài khoản của tôi là bao nhiêu?","exKo":"제 계좌 잔액이 얼마예요?","note":"số = 수, 번호"},
-{"vi":"rút tiền","hn":"줏 띠엔","hcm":"룩 띠엉","means":["출금하다","돈을 찾다"],"ex":"Tôi muốn rút tiền ở cây ATM.","exKo":"ATM에서 돈을 찾고 싶어요.","note":"ATM은 cây ATM이라고 부름"},
-{"vi":"thẻ tín dụng","hn":"테 띤 중","hcm":"테 띤 융","means":["신용카드"],"ex":"Ở đây thanh toán bằng thẻ tín dụng được không?","exKo":"여기 신용카드로 결제돼요?","note":"thẻ = 카드, tín dụng = 신용"},
-{"vi":"thanh toán","hn":"타잉 또안","hcm":"탄 또앙","means":["결제하다","지불하다"],"ex":"Tôi thanh toán bằng thẻ.","exKo":"카드로 결제할게요.","note":"bằng + 수단 = ~로"},
-{"vi":"hóa đơn đỏ","hn":"화 던 도","hcm":"와 덩 도","means":["세금계산서(VAT 영수증)"],"ex":"Cho tôi xin hóa đơn đỏ nhé.","exKo":"세금계산서 발행해 주세요.","note":"회사 경비 처리할 때 필수 표현. hóa đơn = 영수증·계산서"},
-{"vi":"doanh thu","hn":"조아잉 투","hcm":"요안 투","means":["매출"],"ex":"Doanh thu tháng này tăng 10%.","exKo":"이번 달 매출이 10% 늘었어요.","note":"tăng = 늘다, giảm = 줄다"},
-{"vi":"lợi nhuận","hn":"러이 뉴언","hcm":"러이 늉","means":["이익","이윤"],"ex":"Lợi nhuận năm nay tốt hơn năm ngoái.","exKo":"올해 이익이 작년보다 좋아요.","note":"형용사 + hơn = 더 ~하다 (비교)"},
-{"vi":"duyệt","hn":"주옛","hcm":"유옉","means":["결재하다","승인하다"],"ex":"Giám đốc đã duyệt chưa?","exKo":"사장님이 결재하셨어요?","note":"đã ~ chưa? = ~했어요?"},
-{"vi":"cuộc họp","hn":"꾸옥 홉","hcm":"꾸억 홉","means":["회의"],"ex":"Cuộc họp bắt đầu lúc mấy giờ?","exKo":"회의는 몇 시에 시작해요?","note":"cuộc = 행사·일을 세는 말 (cuộc gọi 통화)"},
-{"vi":"trả lời","hn":"짜 러이","hcm":"짜 러이","means":["대답하다","회신하다"],"ex":"Anh trả lời email giúp tôi nhé.","exKo":"저 대신 이메일 답장 좀 해 주세요.","note":"hỏi = 묻다 ↔ trả lời = 대답하다"},
-{"vi":"gấp","hn":"겁","hcm":"겁","means":["급하다"],"ex":"Việc này gấp lắm.","exKo":"이 일은 아주 급해요.","note":"Không gấp đâu. = 급하지 않아요."},
-{"vi":"đúng giờ","hn":"둥 저","hcm":"둥 여","means":["제시간에","정시"],"ex":"Xin lỗi, tôi không đến đúng giờ được.","exKo":"죄송해요, 제시간에 못 가요.","note":"đúng = 맞다, giờ = 시간"},
-{"vi":"muộn","hn":"무온","hcm":"뭉","means":["늦다"],"ex":"Xin lỗi, tôi đến muộn.","exKo":"늦어서 죄송합니다.","note":"남부에서는 trễ를 더 많이 씀"},
-{"vi":"hiểu","hn":"히에우","hcm":"히우","means":["이해하다"],"ex":"Tôi chưa hiểu, anh nói lại được không?","exKo":"아직 이해 못 했어요, 다시 말해 줄래요?","note":"Anh hiểu không? = 이해했어요?"},
-{"vi":"không sao","hn":"콩 싸오","hcm":"콩 사오","means":["괜찮아요"],"ex":"Không sao, đừng lo.","exKo":"괜찮아요, 걱정 마세요.","note":"đừng + 동사 = ~하지 마세요"},
-{"vi":"cảm ơn","hn":"깜 언","hcm":"깜 엉","means":["감사합니다"],"ex":"Cảm ơn anh đã giúp tôi.","exKo":"도와줘서 고마워요.","note":"cảm ơn + 사람 + đã ~ = ~해 줘서 고마워요"},
-{"vi":"không có gì","hn":"콩 꺼 지","hcm":"콩 꺼 이","means":["천만에요"],"ex":"Cảm ơn chị! – Không có gì.","exKo":"고마워요! – 천만에요.","note":"직역하면 '아무것도 아니에요'"},
-{"vi":"đắt","hn":"닷","hcm":"닥","means":["비싸다"],"ex":"Đắt quá, bớt đi!","exKo":"너무 비싸요, 깎아 주세요!","note":"bớt = 깎다. 시장 흥정 필수. 남부는 mắc"},
-{"vi":"rẻ","hn":"재","hcm":"래","means":["싸다"],"ex":"Cái này rẻ hơn.","exKo":"이게 더 싸요.","note":"rẻ hơn = 더 싸다"},
-{"vi":"đi thẳng","hn":"디 탕","hcm":"디 탕","means":["직진하다"],"ex":"Anh đi thẳng, rồi rẽ trái.","exKo":"직진하다가 좌회전하세요.","note":"rồi = 그다음에"},
-{"vi":"rẽ phải","hn":"재 파이","hcm":"래 파이","means":["우회전하다"],"ex":"Đến ngã tư thì rẽ phải.","exKo":"사거리에서 우회전하세요.","note":"rẽ trái = 좌회전, ngã tư = 사거리. 남부는 quẹo"},
-{"vi":"dừng lại","hn":"증 라이","hcm":"융 라이","means":["세우다","멈추다"],"ex":"Anh dừng lại ở đây nhé.","exKo":"여기서 세워 주세요.","note":"택시·그랩에서 필수"},
-{"vi":"mất bao lâu","hn":"멋 바오 러우","hcm":"먹 바오 러우","means":["얼마나 걸려요?"],"ex":"Đi đến sân bay mất bao lâu?","exKo":"공항까지 얼마나 걸려요?","note":"mất = (시간·돈이) 들다, 걸리다"},
-{"vi":"sân bay","hn":"썬 바이","hcm":"성 바이","means":["공항"],"ex":"Tôi ra sân bay đón khách.","exKo":"손님 마중하러 공항에 가요.","note":"đón = 마중하다, tiễn = 배웅하다"},
-{"vi":"tắc đường","hn":"딱 드엉","hcm":"딱 드엉","means":["길이 막히다"],"ex":"Giờ này tắc đường lắm.","exKo":"이 시간엔 길이 많이 막혀요.","note":"남부는 kẹt xe"},
-{"vi":"sốt","hn":"쏫","hcm":"속","means":["열이 나다"],"ex":"Tôi đau họng và bị sốt.","exKo":"목이 아프고 열이 나요.","note":"đau họng = 목이 따갑다"},
-{"vi":"hiệu thuốc","hn":"히에우 투옥","hcm":"히우 투억","means":["약국"],"ex":"Hiệu thuốc gần nhất ở đâu?","exKo":"가장 가까운 약국이 어디예요?","note":"thuốc = 약. 남부는 nhà thuốc"},
-{"vi":"cấp cứu","hn":"껍 끄우","hcm":"껍 끄우","means":["응급","구급"],"ex":"Gọi xe cấp cứu giúp tôi!","exKo":"구급차 좀 불러 주세요!","note":"베트남 구급 전화 115"},
-{"vi":"công an","hn":"꽁 안","hcm":"꽁 앙","means":["경찰"],"ex":"Tôi phải báo công an.","exKo":"경찰에 신고해야 해요.","note":"báo = 알리다, 신고하다. 경찰 전화 113"},
-{"vi":"mất ví","hn":"멋 비","hcm":"먹 이","means":["지갑을 잃어버리다"],"ex":"Tôi bị mất ví rồi.","exKo":"지갑을 잃어버렸어요.","note":"bị + 동사 = (안 좋은 일을) 당하다. ví = 지갑"},
-{"vi":"không cay","hn":"콩 까이","hcm":"콩 까이","means":["안 맵게"],"ex":"Cho tôi món này, không cay nhé.","exKo":"이거 안 맵게 주세요.","note":"cay = 맵다, ít cay = 덜 맵게"},
-{"vi":"không đá","hn":"콩 다","hcm":"콩 다","means":["얼음 빼고"],"ex":"Cho tôi một cốc nước cam, không đá.","exKo":"오렌지 주스 한 잔, 얼음 빼고 주세요.","note":"ít đá = 얼음 조금, ít đường = 설탕 조금"},
-{"vi":"mang về","hn":"망 베","hcm":"망 예","means":["포장(테이크아웃)"],"ex":"Cho tôi mang về nhé.","exKo":"포장해 주세요.","note":"매장에서 먹기 = ăn ở đây"},
-{"vi":"chúc ngon miệng","hn":"쭉 응온 미엥","hcm":"쭉 응옹 미응","means":["맛있게 드세요"],"ex":"Mời mọi người ăn, chúc ngon miệng!","exKo":"다들 드세요, 맛있게 드세요!","note":"mọi người = 모두, 여러분"},
-{"vi":"chúc sức khỏe","hn":"쭉 쓱 쾌","hcm":"쭉 슥 쾌","means":["건강을 위하여(건배사)"],"ex":"Chúc sức khỏe mọi người!","exKo":"모두의 건강을 위하여!","note":"회식 건배사. 원샷은 trăm phần trăm"},
-{"vi":"vất vả","hn":"벗 바","hcm":"벅 야","means":["고생하다","수고하다"],"ex":"Hôm nay anh vất vả quá!","exKo":"오늘 정말 고생 많으셨어요!","note":"한국어 '수고하셨습니다'에 가까운 말"},
-{"vi":"cố lên","hn":"꼬 렌","hcm":"꼬 렝","means":["힘내!","파이팅!"],"ex":"Sắp xong rồi, cố lên!","exKo":"거의 다 됐어요, 힘내요!","note":"sắp + 동사 = 곧 ~하다"},
-{"vi":"bình tĩnh","hn":"빙 띵","hcm":"빈 띤","means":["침착하다"],"ex":"Bình tĩnh, từ từ thôi.","exKo":"침착하게, 천천히 해요.","note":"từ từ = 천천히"},
-{"vi":"đợi một chút","hn":"더이 못 쭛","hcm":"더이 못 쭉","means":["잠깐만 기다려요"],"ex":"Đợi một chút, tôi đang gọi điện.","exKo":"잠깐만요, 통화 중이에요.","note":"chờ một chút도 같은 뜻"},
-{"vi":"thật không","hn":"텃 콩","hcm":"턱 콩","means":["정말요?"],"ex":"Anh ấy nghỉ việc rồi. – Thật không?","exKo":"그 사람 회사 그만뒀대요. – 정말요?","note":"nghỉ việc = 퇴사하다"},
-{"vi":"tất nhiên","hn":"떳 니엔","hcm":"떡 니엉","means":["물론이죠"],"ex":"Anh đến được không? – Tất nhiên rồi!","exKo":"올 수 있어요? – 물론이죠!","note":"Tất nhiên rồi! 형태로 자주 씀"},
-{"vi":"không thành vấn đề","hn":"콩 타잉 번 데","hcm":"콩 탄 양 데","means":["문제없어요"],"ex":"Không thành vấn đề, tôi làm được.","exKo":"문제없어요, 제가 할 수 있어요.","note":"vấn đề = 문제"},
-{"vi":"Tết","hn":"뗏","hcm":"떽","means":["설(음력설)"],"ex":"Tết này anh có về Hàn Quốc không?","exKo":"이번 설에 한국에 가요?","note":"베트남 최대 명절, 1주일 이상 쉼"},
-{"vi":"lì xì","hn":"리 씨","hcm":"리 씨","means":["세뱃돈(빨간 봉투)"],"ex":"Trẻ con thích nhận lì xì.","exKo":"아이들은 세뱃돈 받는 걸 좋아해요.","note":"nhận = 받다. 직원에게도 설에 lì xì를 줌"},
-{"vi":"nghỉ việc","hn":"응이 비엑","hcm":"응이 이억","means":["퇴사하다","그만두다"],"ex":"Tháng sau chị ấy nghỉ việc.","exKo":"그녀는 다음 달에 퇴사해요.","note":"nghỉ = 쉬다, việc = 일"},
-{"vi":"tăng ca","hn":"땅 까","hcm":"땅 까","means":["야근하다","초과근무"],"ex":"Tối nay tôi phải tăng ca.","exKo":"오늘 밤에 야근해야 해요.","note":"ca = 근무 교대(shift)"},
-{"vi":"tôi mới học tiếng Việt","hn":"또이 머이 혹 띠엥 비엣","hcm":"또이 머이 혹 띵 이익","means":["베트남어를 막 배우기 시작했어요"],"ex":"Xin lỗi, tôi mới học tiếng Việt.","exKo":"죄송해요, 베트남어를 배운 지 얼마 안 됐어요.","note":"mới + 동사 = 막 ~했다"},
-{"vi":"có ai nói tiếng Anh không","hn":"꺼 아이 노이 띠엥 아잉 콩","hcm":"꺼 아이 노이 띵 안 콩","means":["영어 하는 분 있나요?"],"ex":"Xin lỗi, ở đây có ai nói tiếng Anh không?","exKo":"실례지만, 여기 영어 하시는 분 있나요?","note":"có ai ~ không? = 누구 ~하는 사람 있어요?"},
-{"vi":"nói chậm","hn":"노이 쩜","hcm":"노이 쩜","means":["천천히 말하다"],"ex":"Anh nói chậm hơn được không?","exKo":"좀 더 천천히 말해 줄 수 있어요?","note":"초보자 생존 표현. chậm = 느리다"}
+ {
+  "vi": "hiểu",
+  "hn": "히에우",
+  "hcm": "히우",
+  "means": [
+   "이해하다"
+  ],
+  "ex": "Tôi chưa hiểu, anh nói lại được không?",
+  "exKo": "아직 이해 못 했어요, 다시 말해 줄래요?",
+  "note": "Anh hiểu không? = 이해했어요?",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "không sao",
+  "hn": "콩 싸오",
+  "hcm": "콩 사오",
+  "means": [
+   "괜찮아요"
+  ],
+  "ex": "Không sao, đừng lo.",
+  "exKo": "괜찮아요, 걱정 마세요.",
+  "note": "đừng + 동사 = ~하지 마세요",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "cảm ơn",
+  "hn": "깜 언",
+  "hcm": "깜 엉",
+  "means": [
+   "감사합니다"
+  ],
+  "ex": "Cảm ơn anh đã giúp tôi.",
+  "exKo": "도와줘서 고마워요.",
+  "note": "cảm ơn + 사람 + đã ~ = ~해 줘서 고마워요",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "không có gì",
+  "hn": "콩 꺼 지",
+  "hcm": "콩 꺼 이",
+  "means": [
+   "천만에요"
+  ],
+  "ex": "Cảm ơn chị! – Không có gì.",
+  "exKo": "고마워요! – 천만에요.",
+  "note": "직역하면 '아무것도 아니에요'",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "đợi một chút",
+  "hn": "더이 못 쭛",
+  "hcm": "더이 못 쭉",
+  "means": [
+   "잠깐만 기다려요"
+  ],
+  "ex": "Đợi một chút, tôi đang gọi điện.",
+  "exKo": "잠깐만요, 통화 중이에요.",
+  "note": "chờ một chút도 같은 뜻",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "tôi mới học tiếng Việt",
+  "hn": "또이 머이 혹 띠엥 비엣",
+  "hcm": "또이 머이 혹 띵 이익",
+  "means": [
+   "베트남어를 막 배우기 시작했어요"
+  ],
+  "ex": "Xin lỗi, tôi mới học tiếng Việt.",
+  "exKo": "죄송해요, 베트남어를 배운 지 얼마 안 됐어요.",
+  "note": "mới + 동사 = 막 ~했다",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "nói chậm",
+  "hn": "노이 쩜",
+  "hcm": "노이 쩜",
+  "means": [
+   "천천히 말하다"
+  ],
+  "ex": "Anh nói chậm hơn được không?",
+  "exKo": "좀 더 천천히 말해 줄 수 있어요?",
+  "note": "초보자 생존 표현. chậm = 느리다",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "xin chào",
+  "hn": "씬 짜오",
+  "hcm": "씬 짜오",
+  "means": [
+   "안녕하세요"
+  ],
+  "ex": "Xin chào, rất vui được gặp anh.",
+  "exKo": "안녕하세요, 만나서 반가워요.",
+  "note": "만날 때 기본 인사 (헤어질 때도 가능)",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "làm ơn",
+  "hn": "람 언",
+  "hcm": "람 엉",
+  "means": [
+   "부탁합니다",
+   "~해 주세요"
+  ],
+  "ex": "Làm ơn nói chậm một chút.",
+  "exKo": "조금만 천천히 말해 주세요.",
+  "note": "문장 앞에 붙이면 공손한 부탁",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "vâng",
+  "hn": "벙",
+  "hcm": "영",
+  "means": [
+   "네(공손하게)"
+  ],
+  "ex": "Vâng, tôi hiểu rồi.",
+  "exKo": "네, 이해했어요.",
+  "note": "북부에서 주로 씀",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "dạ",
+  "hn": "자",
+  "hcm": "야",
+  "means": [
+   "네(공손하게)"
+  ],
+  "ex": "Dạ, em biết rồi ạ.",
+  "exKo": "네, 알겠습니다.",
+  "note": "남부에서 vâng 대신 자주 씀",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "không hiểu",
+  "hn": "콩 히에우",
+  "hcm": "콩 히우",
+  "means": [
+   "이해 못 하다"
+  ],
+  "ex": "Xin lỗi, tôi không hiểu.",
+  "exKo": "죄송해요, 이해를 못 했어요.",
+  "note": "못 알아들었을 때 꼭 필요한 표현",
+  "pack": "basic",
+  "lv": 1
+ },
+ {
+  "vi": "cố lên",
+  "hn": "꼬 렌",
+  "hcm": "꼬 렝",
+  "means": [
+   "힘내!",
+   "파이팅!"
+  ],
+  "ex": "Sắp xong rồi, cố lên!",
+  "exKo": "거의 다 됐어요, 힘내요!",
+  "note": "sắp + 동사 = 곧 ~하다",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "thật không",
+  "hn": "텃 콩",
+  "hcm": "턱 콩",
+  "means": [
+   "정말요?"
+  ],
+  "ex": "Anh ấy nghỉ việc rồi. – Thật không?",
+  "exKo": "그 사람 회사 그만뒀대요. – 정말요?",
+  "note": "nghỉ việc = 퇴사하다",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "tất nhiên",
+  "hn": "떳 니엔",
+  "hcm": "떡 니엉",
+  "means": [
+   "물론이죠"
+  ],
+  "ex": "Anh đến được không? – Tất nhiên rồi!",
+  "exKo": "올 수 있어요? – 물론이죠!",
+  "note": "Tất nhiên rồi! 형태로 자주 씀",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "không thành vấn đề",
+  "hn": "콩 타잉 번 데",
+  "hcm": "콩 탄 양 데",
+  "means": [
+   "문제없어요"
+  ],
+  "ex": "Không thành vấn đề, tôi làm được.",
+  "exKo": "문제없어요, 제가 할 수 있어요.",
+  "note": "vấn đề = 문제",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "có ai nói tiếng Anh không",
+  "hn": "꺼 아이 노이 띠엥 아잉 콩",
+  "hcm": "꺼 아이 노이 띵 안 콩",
+  "means": [
+   "영어 하는 분 있나요?"
+  ],
+  "ex": "Xin lỗi, ở đây có ai nói tiếng Anh không?",
+  "exKo": "실례지만, 여기 영어 하시는 분 있나요?",
+  "note": "có ai ~ không? = 누구 ~하는 사람 있어요?",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "nhắc lại",
+  "hn": "냑 라이",
+  "hcm": "냑 라이",
+  "means": [
+   "다시 말하다"
+  ],
+  "ex": "Anh nhắc lại được không?",
+  "exKo": "다시 말씀해 주실래요?",
+  "note": "",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "xin phép",
+  "hn": "씬 펩",
+  "hcm": "씬 펩",
+  "means": [
+   "실례합니다",
+   "양해를 구합니다"
+  ],
+  "ex": "Xin phép anh, tôi ra ngoài một chút.",
+  "exKo": "잠깐 나갔다 올게요.",
+  "note": "자리를 뜨거나 허락을 구할 때",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "đồng ý",
+  "hn": "동 이",
+  "hcm": "동 이",
+  "means": [
+   "동의하다",
+   "좋아요"
+  ],
+  "ex": "Tôi đồng ý với anh.",
+  "exKo": "저는 당신 의견에 동의해요.",
+  "note": "",
+  "pack": "basic",
+  "lv": 2
+ },
+ {
+  "vi": "vất vả",
+  "hn": "벗 바",
+  "hcm": "벅 야",
+  "means": [
+   "고생하다",
+   "수고하다"
+  ],
+  "ex": "Hôm nay anh vất vả quá!",
+  "exKo": "오늘 정말 고생 많으셨어요!",
+  "note": "한국어 '수고하셨습니다'에 가까운 말",
+  "pack": "basic",
+  "lv": 3
+ },
+ {
+  "vi": "bình tĩnh",
+  "hn": "빙 띵",
+  "hcm": "빈 띤",
+  "means": [
+   "침착하다"
+  ],
+  "ex": "Bình tĩnh, từ từ thôi.",
+  "exKo": "침착하게, 천천히 해요.",
+  "note": "từ từ = 천천히",
+  "pack": "basic",
+  "lv": 3
+ },
+ {
+  "vi": "tài khoản",
+  "hn": "따이 코안",
+  "hcm": "따이 쾅",
+  "means": [
+   "계좌"
+  ],
+  "ex": "Tôi muốn mở tài khoản ngân hàng.",
+  "exKo": "은행 계좌를 만들고 싶어요.",
+  "note": "mở = 열다, 개설하다",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "chuyển khoản",
+  "hn": "쭈옌 코안",
+  "hcm": "쭈잉 쾅",
+  "means": [
+   "계좌이체"
+  ],
+  "ex": "Anh chuyển khoản cho tôi nhé.",
+  "exKo": "저한테 계좌이체 해 주세요.",
+  "note": "베트남은 식당·시장도 QR 계좌이체가 흔함",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "tiền gửi",
+  "hn": "띠엔 그이",
+  "hcm": "띠엉 그이",
+  "means": [
+   "예금"
+  ],
+  "ex": "Khách hàng gửi tiền tiết kiệm 12 tháng.",
+  "exKo": "고객이 12개월 정기예금을 들었어요.",
+  "note": "gửi tiền = 돈을 맡기다(예금하다)",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "rút tiền",
+  "hn": "줏 띠엔",
+  "hcm": "룩 띠엉",
+  "means": [
+   "출금하다",
+   "돈을 찾다"
+  ],
+  "ex": "Tôi muốn rút tiền ở cây ATM.",
+  "exKo": "ATM에서 돈을 찾고 싶어요.",
+  "note": "ATM은 cây ATM이라고 부름",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "gửi tiền",
+  "hn": "그이 띠엔",
+  "hcm": "그이 띠엉",
+  "means": [
+   "입금하다",
+   "예금하다"
+  ],
+  "ex": "Tôi muốn gửi tiền vào tài khoản.",
+  "exKo": "계좌에 입금하고 싶어요.",
+  "note": "",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "đổi tiền",
+  "hn": "도이 띠엔",
+  "hcm": "도이 띠엉",
+  "means": [
+   "환전하다"
+  ],
+  "ex": "Tôi muốn đổi tiền Hàn Quốc sang tiền Việt.",
+  "exKo": "원화를 베트남 돈으로 바꾸고 싶어요.",
+  "note": "A sang B = A를 B로 (바꾸다)",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "số tài khoản",
+  "hn": "쏘 따이 코안",
+  "hcm": "소 따이 쾅",
+  "means": [
+   "계좌번호"
+  ],
+  "ex": "Cho tôi số tài khoản của anh.",
+  "exKo": "계좌번호 알려 주세요.",
+  "note": "",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "thẻ ATM",
+  "hn": "테 아 떼 엠",
+  "hcm": "테 아 떼 엠",
+  "means": [
+   "ATM 카드",
+   "체크카드"
+  ],
+  "ex": "Tôi bị mất thẻ ATM.",
+  "exKo": "ATM 카드를 잃어버렸어요.",
+  "note": "bị + 동사 = ~당하다 (안 좋은 일)",
+  "pack": "bank",
+  "lv": 1
+ },
+ {
+  "vi": "lãi suất",
+  "hn": "라이 쑤엇",
+  "hcm": "라이 숙",
+  "means": [
+   "이자율",
+   "금리"
+  ],
+  "ex": "Lãi suất tiết kiệm bây giờ là bao nhiêu?",
+  "exKo": "지금 예금 금리가 얼마예요?",
+  "note": "tiết kiệm = 저축(예금)",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "chi nhánh",
+  "hn": "찌 냐잉",
+  "hcm": "찌 냔",
+  "means": [
+   "지점"
+  ],
+  "ex": "Chi nhánh Hà Nội ở tầng 5.",
+  "exKo": "하노이 지점은 5층에 있어요.",
+  "note": "trụ sở chính = 본점(본사)",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "ký tên",
+  "hn": "끼 뗀",
+  "hcm": "끼 뗑",
+  "means": [
+   "서명하다"
+  ],
+  "ex": "Xin anh ký tên vào đây.",
+  "exKo": "여기에 서명 부탁드립니다.",
+  "note": "vào đây = 여기에",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "tỷ giá",
+  "hn": "띠 자",
+  "hcm": "띠 야",
+  "means": [
+   "환율"
+  ],
+  "ex": "Tỷ giá hôm nay là bao nhiêu?",
+  "exKo": "오늘 환율이 얼마예요?",
+  "note": "đổi tiền = 환전하다",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "số dư",
+  "hn": "쏘 즈",
+  "hcm": "소 유",
+  "means": [
+   "잔액"
+  ],
+  "ex": "Số dư tài khoản của tôi là bao nhiêu?",
+  "exKo": "제 계좌 잔액이 얼마예요?",
+  "note": "số = 수, 번호",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "thẻ tín dụng",
+  "hn": "테 띤 중",
+  "hcm": "테 띤 융",
+  "means": [
+   "신용카드"
+  ],
+  "ex": "Ở đây thanh toán bằng thẻ tín dụng được không?",
+  "exKo": "여기 신용카드로 결제돼요?",
+  "note": "thẻ = 카드, tín dụng = 신용",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "phí",
+  "hn": "피",
+  "hcm": "피",
+  "means": [
+   "수수료",
+   "비용"
+  ],
+  "ex": "Phí chuyển khoản là bao nhiêu?",
+  "exKo": "이체 수수료가 얼마예요?",
+  "note": "",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "lương",
+  "hn": "르엉",
+  "hcm": "르엉",
+  "means": [
+   "월급"
+  ],
+  "ex": "Lương được chuyển vào tài khoản này.",
+  "exKo": "월급은 이 계좌로 들어와요.",
+  "note": "",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "mật khẩu",
+  "hn": "멋 커우",
+  "hcm": "먹 커우",
+  "means": [
+   "비밀번호"
+  ],
+  "ex": "Anh nhập mật khẩu nhé.",
+  "exKo": "비밀번호를 입력해 주세요.",
+  "note": "",
+  "pack": "bank",
+  "lv": 2
+ },
+ {
+  "vi": "khoản vay",
+  "hn": "코안 바이",
+  "hcm": "쾅 야이",
+  "means": [
+   "대출"
+  ],
+  "ex": "Khoản vay này lãi suất bao nhiêu?",
+  "exKo": "이 대출은 금리가 얼마예요?",
+  "note": "vay = 빌리다, cho vay = 빌려주다(대출해 주다)",
+  "pack": "bank",
+  "lv": 3
+ },
+ {
+  "vi": "ngoại tệ",
+  "hn": "응오아이 떼",
+  "hcm": "응오아이 떼",
+  "means": [
+   "외화"
+  ],
+  "ex": "Tôi muốn đổi ngoại tệ.",
+  "exKo": "외화를 환전하고 싶어요.",
+  "note": "đô la Mỹ = 미국 달러, won Hàn Quốc = 원화",
+  "pack": "bank",
+  "lv": 3
+ },
+ {
+  "vi": "sao kê",
+  "hn": "싸오 께",
+  "hcm": "사오 께",
+  "means": [
+   "거래내역서"
+  ],
+  "ex": "Tôi cần sao kê tài khoản ba tháng.",
+  "exKo": "3개월치 거래내역서가 필요해요.",
+  "note": "비자·대출 서류로 자주 요구",
+  "pack": "bank",
+  "lv": 3
+ },
+ {
+  "vi": "đi thẳng",
+  "hn": "디 탕",
+  "hcm": "디 탕",
+  "means": [
+   "직진하다"
+  ],
+  "ex": "Anh đi thẳng, rồi rẽ trái.",
+  "exKo": "직진하다가 좌회전하세요.",
+  "note": "rồi = 그다음에",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "rẽ phải",
+  "hn": "재 파이",
+  "hcm": "래 파이",
+  "means": [
+   "우회전하다"
+  ],
+  "ex": "Đến ngã tư thì rẽ phải.",
+  "exKo": "사거리에서 우회전하세요.",
+  "note": "rẽ trái = 좌회전, ngã tư = 사거리. 남부는 quẹo",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "dừng lại",
+  "hn": "증 라이",
+  "hcm": "융 라이",
+  "means": [
+   "세우다",
+   "멈추다"
+  ],
+  "ex": "Anh dừng lại ở đây nhé.",
+  "exKo": "여기서 세워 주세요.",
+  "note": "택시·그랩에서 필수",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "gọi taxi",
+  "hn": "고이 딱씨",
+  "hcm": "고이 딱씨",
+  "means": [
+   "택시를 부르다"
+  ],
+  "ex": "Chị gọi giúp tôi một chiếc taxi nhé.",
+  "exKo": "택시 한 대 불러 주세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "Grab",
+  "hn": "그랩",
+  "hcm": "그랩",
+  "means": [
+   "Grab(앱 택시)"
+  ],
+  "ex": "Tôi gọi Grab đến sân bay.",
+  "exKo": "Grab을 불러서 공항에 가요.",
+  "note": "베트남 대표 호출 앱",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "rẽ trái",
+  "hn": "재 짜이",
+  "hcm": "래 짜이",
+  "means": [
+   "좌회전하다"
+  ],
+  "ex": "Đến ngã tư thì rẽ trái.",
+  "exKo": "사거리에서 좌회전하세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 1
+ },
+ {
+  "vi": "mất bao lâu",
+  "hn": "멋 바오 러우",
+  "hcm": "먹 바오 러우",
+  "means": [
+   "얼마나 걸려요?"
+  ],
+  "ex": "Đi đến sân bay mất bao lâu?",
+  "exKo": "공항까지 얼마나 걸려요?",
+  "note": "mất = (시간·돈이) 들다, 걸리다",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "tắc đường",
+  "hn": "딱 드엉",
+  "hcm": "딱 드엉",
+  "means": [
+   "길이 막히다"
+  ],
+  "ex": "Giờ này tắc đường lắm.",
+  "exKo": "이 시간엔 길이 많이 막혀요.",
+  "note": "남부는 kẹt xe",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "ngã tư",
+  "hn": "응아 뜨",
+  "hcm": "응아 뜨",
+  "means": [
+   "사거리"
+  ],
+  "ex": "Dừng lại ở ngã tư.",
+  "exKo": "사거리에서 세워 주세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "bật đồng hồ",
+  "hn": "벗 동 호",
+  "hcm": "벅 동 호",
+  "means": [
+   "미터기를 켜다"
+  ],
+  "ex": "Anh bật đồng hồ giúp tôi nhé.",
+  "exKo": "미터기 켜 주세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "đón",
+  "hn": "던",
+  "hcm": "덩",
+  "means": [
+   "태우다",
+   "마중하다"
+  ],
+  "ex": "Anh đón tôi ở khách sạn nhé.",
+  "exKo": "호텔에서 저를 태워 주세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "tiền lẻ",
+  "hn": "띠엔 래",
+  "hcm": "띠엉 래",
+  "means": [
+   "잔돈"
+  ],
+  "ex": "Anh có tiền lẻ không?",
+  "exKo": "잔돈 있어요?",
+  "note": "",
+  "pack": "taxi",
+  "lv": 2
+ },
+ {
+  "vi": "quay đầu xe",
+  "hn": "꾸아이 더우 쎄",
+  "hcm": "꾸아이 더우 쎄",
+  "means": [
+   "유턴하다"
+  ],
+  "ex": "Anh quay đầu xe ở đây nhé.",
+  "exKo": "여기서 유턴해 주세요.",
+  "note": "",
+  "pack": "taxi",
+  "lv": 3
+ },
+ {
+  "vi": "đắt",
+  "hn": "닷",
+  "hcm": "닥",
+  "means": [
+   "비싸다"
+  ],
+  "ex": "Đắt quá, bớt đi!",
+  "exKo": "너무 비싸요, 깎아 주세요!",
+  "note": "bớt = 깎다. 시장 흥정 필수. 남부는 mắc",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "rẻ",
+  "hn": "재",
+  "hcm": "래",
+  "means": [
+   "싸다"
+  ],
+  "ex": "Cái này rẻ hơn.",
+  "exKo": "이게 더 싸요.",
+  "note": "rẻ hơn = 더 싸다",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "bao nhiêu tiền",
+  "hn": "바오 니에우 띠엔",
+  "hcm": "바오 니우 띠엉",
+  "means": [
+   "얼마예요?"
+  ],
+  "ex": "Cái này bao nhiêu tiền?",
+  "exKo": "이거 얼마예요?",
+  "note": "가격 묻는 가장 기본 표현",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "giảm giá",
+  "hn": "잠 자",
+  "hcm": "얌 야",
+  "means": [
+   "할인하다",
+   "깎다"
+  ],
+  "ex": "Giảm giá cho tôi được không?",
+  "exKo": "깎아 주실 수 있어요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "thử",
+  "hn": "트",
+  "hcm": "트",
+  "means": [
+   "입어 보다",
+   "해 보다"
+  ],
+  "ex": "Tôi thử cái này được không?",
+  "exKo": "이거 입어 봐도 돼요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "size",
+  "hn": "싸이 즈",
+  "hcm": "싸이 즈",
+  "means": [
+   "사이즈"
+  ],
+  "ex": "Có size lớn hơn không?",
+  "exKo": "더 큰 사이즈 있어요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "màu",
+  "hn": "마우",
+  "hcm": "마우",
+  "means": [
+   "색",
+   "색상"
+  ],
+  "ex": "Cái này có màu khác không?",
+  "exKo": "이건 다른 색 있어요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 1
+ },
+ {
+  "vi": "thanh toán",
+  "hn": "타잉 또안",
+  "hcm": "탄 또앙",
+  "means": [
+   "결제하다",
+   "지불하다"
+  ],
+  "ex": "Tôi thanh toán bằng thẻ.",
+  "exKo": "카드로 결제할게요.",
+  "note": "bằng + 수단 = ~로",
+  "pack": "mall",
+  "lv": 2
+ },
+ {
+  "vi": "túi",
+  "hn": "뚜이",
+  "hcm": "뚜이",
+  "means": [
+   "봉지",
+   "가방"
+  ],
+  "ex": "Cho tôi một cái túi nhé.",
+  "exKo": "봉지 하나 주세요.",
+  "note": "",
+  "pack": "mall",
+  "lv": 2
+ },
+ {
+  "vi": "đổi hàng",
+  "hn": "도이 항",
+  "hcm": "도이 항",
+  "means": [
+   "교환하다"
+  ],
+  "ex": "Tôi muốn đổi hàng.",
+  "exKo": "교환하고 싶어요.",
+  "note": "",
+  "pack": "mall",
+  "lv": 2
+ },
+ {
+  "vi": "hoàn tiền",
+  "hn": "환 띠엔",
+  "hcm": "환 띠엉",
+  "means": [
+   "환불하다"
+  ],
+  "ex": "Tôi muốn hoàn tiền.",
+  "exKo": "환불받고 싶어요.",
+  "note": "",
+  "pack": "mall",
+  "lv": 2
+ },
+ {
+  "vi": "khuyến mãi",
+  "hn": "쿠옌 마이",
+  "hcm": "쿠잉 마이",
+  "means": [
+   "프로모션",
+   "할인 행사"
+  ],
+  "ex": "Hôm nay có khuyến mãi không?",
+  "exKo": "오늘 할인 행사 있어요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 2
+ },
+ {
+  "vi": "quầy thu ngân",
+  "hn": "꾸어이 투 응언",
+  "hcm": "꾸이 투 응엉",
+  "means": [
+   "계산대"
+  ],
+  "ex": "Quầy thu ngân ở đâu ạ?",
+  "exKo": "계산대가 어디예요?",
+  "note": "",
+  "pack": "mall",
+  "lv": 3
+ },
+ {
+  "vi": "không cay",
+  "hn": "콩 까이",
+  "hcm": "콩 까이",
+  "means": [
+   "안 맵게"
+  ],
+  "ex": "Cho tôi món này, không cay nhé.",
+  "exKo": "이거 안 맵게 주세요.",
+  "note": "cay = 맵다, ít cay = 덜 맵게",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "mang về",
+  "hn": "망 베",
+  "hcm": "망 예",
+  "means": [
+   "포장(테이크아웃)"
+  ],
+  "ex": "Cho tôi mang về nhé.",
+  "exKo": "포장해 주세요.",
+  "note": "매장에서 먹기 = ăn ở đây",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "chúc ngon miệng",
+  "hn": "쭉 응온 미엥",
+  "hcm": "쭉 응옹 미응",
+  "means": [
+   "맛있게 드세요"
+  ],
+  "ex": "Mời mọi người ăn, chúc ngon miệng!",
+  "exKo": "다들 드세요, 맛있게 드세요!",
+  "note": "mọi người = 모두, 여러분",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "thực đơn",
+  "hn": "특 던",
+  "hcm": "특 덩",
+  "means": [
+   "메뉴판"
+  ],
+  "ex": "Cho tôi xem thực đơn.",
+  "exKo": "메뉴판 보여 주세요.",
+  "note": "",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "gọi món",
+  "hn": "고이 먼",
+  "hcm": "고이 몽",
+  "means": [
+   "주문하다"
+  ],
+  "ex": "Tôi muốn gọi món.",
+  "exKo": "주문할게요.",
+  "note": "",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "tính tiền",
+  "hn": "띵 띠엔",
+  "hcm": "띤 띠엉",
+  "means": [
+   "계산하다"
+  ],
+  "ex": "Tính tiền giúp tôi nhé.",
+  "exKo": "계산해 주세요.",
+  "note": "",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "nước",
+  "hn": "느억",
+  "hcm": "느억",
+  "means": [
+   "물",
+   "음료"
+  ],
+  "ex": "Cho tôi một chai nước.",
+  "exKo": "물 한 병 주세요.",
+  "note": "",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "cay",
+  "hn": "까이",
+  "hcm": "까이",
+  "means": [
+   "맵다"
+  ],
+  "ex": "Món này cay quá.",
+  "exKo": "이 음식 너무 매워요.",
+  "note": "",
+  "pack": "food",
+  "lv": 1
+ },
+ {
+  "vi": "không đá",
+  "hn": "콩 다",
+  "hcm": "콩 다",
+  "means": [
+   "얼음 빼고"
+  ],
+  "ex": "Cho tôi một cốc nước cam, không đá.",
+  "exKo": "오렌지 주스 한 잔, 얼음 빼고 주세요.",
+  "note": "ít đá = 얼음 조금, ít đường = 설탕 조금",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "chúc sức khỏe",
+  "hn": "쭉 쓱 쾌",
+  "hcm": "쭉 슥 쾌",
+  "means": [
+   "건강을 위하여(건배사)"
+  ],
+  "ex": "Chúc sức khỏe mọi người!",
+  "exKo": "모두의 건강을 위하여!",
+  "note": "회식 건배사. 원샷은 trăm phần trăm",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "thêm",
+  "hn": "템",
+  "hcm": "템",
+  "means": [
+   "더",
+   "추가로"
+  ],
+  "ex": "Cho tôi thêm một bát cơm.",
+  "exKo": "밥 한 공기 더 주세요.",
+  "note": "",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "ít đường",
+  "hn": "잇 드엉",
+  "hcm": "익 드엉",
+  "means": [
+   "설탕 적게"
+  ],
+  "ex": "Cho tôi cà phê ít đường.",
+  "exKo": "설탕 적게 커피 주세요.",
+  "note": "",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "đặt bàn",
+  "hn": "닷 반",
+  "hcm": "닥 방",
+  "means": [
+   "자리를 예약하다"
+  ],
+  "ex": "Tôi muốn đặt bàn cho bốn người.",
+  "exKo": "4명 자리를 예약하고 싶어요.",
+  "note": "",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "hết rồi",
+  "hn": "헷 조이",
+  "hcm": "헥 로이",
+  "means": [
+   "다 떨어졌어요",
+   "품절"
+  ],
+  "ex": "Món này hết rồi ạ.",
+  "exKo": "이 음식은 다 떨어졌어요.",
+  "note": "",
+  "pack": "food",
+  "lv": 2
+ },
+ {
+  "vi": "dị ứng",
+  "hn": "지 응",
+  "hcm": "이 응",
+  "means": [
+   "알레르기"
+  ],
+  "ex": "Tôi bị dị ứng với hải sản.",
+  "exKo": "저는 해산물 알레르기가 있어요.",
+  "note": "",
+  "pack": "food",
+  "lv": 3
+ },
+ {
+  "vi": "mát-xa",
+  "hn": "맛 싸",
+  "hcm": "막 싸",
+  "means": [
+   "마사지"
+  ],
+  "ex": "Tôi muốn đi mát-xa.",
+  "exKo": "마사지 받으러 가고 싶어요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "toàn thân",
+  "hn": "또안 턴",
+  "hcm": "또앙 텅",
+  "means": [
+   "전신"
+  ],
+  "ex": "Mát-xa toàn thân một tiếng.",
+  "exKo": "전신 마사지 한 시간 해 주세요.",
+  "note": "tiếng = ~시간 (시간의 길이)",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "đau",
+  "hn": "다우",
+  "hcm": "다우",
+  "means": [
+   "아프다"
+  ],
+  "ex": "Chỗ này đau quá.",
+  "exKo": "여기 너무 아파요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "mạnh",
+  "hn": "마잉",
+  "hcm": "만",
+  "means": [
+   "세다",
+   "강하다"
+  ],
+  "ex": "Mạnh hơn một chút.",
+  "exKo": "조금 더 세게 해 주세요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "nhẹ",
+  "hn": "녜",
+  "hcm": "녜",
+  "means": [
+   "가볍다",
+   "살살"
+  ],
+  "ex": "Nhẹ thôi, tôi hơi đau.",
+  "exKo": "살살 해 주세요, 조금 아파요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "vai",
+  "hn": "바이",
+  "hcm": "야이",
+  "means": [
+   "어깨"
+  ],
+  "ex": "Vai tôi rất mỏi.",
+  "exKo": "어깨가 많이 뻐근해요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 1
+ },
+ {
+  "vi": "thoải mái",
+  "hn": "토아이 마이",
+  "hcm": "토아이 마이",
+  "means": [
+   "편안하다"
+  ],
+  "ex": "Thoải mái quá!",
+  "exKo": "너무 편해요!",
+  "note": "",
+  "pack": "massage",
+  "lv": 2
+ },
+ {
+  "vi": "nóng",
+  "hn": "농",
+  "hcm": "농",
+  "means": [
+   "뜨겁다",
+   "덥다"
+  ],
+  "ex": "Nước nóng quá.",
+  "exKo": "물이 너무 뜨거워요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 2
+ },
+ {
+  "vi": "tiền boa",
+  "hn": "띠엔 보아",
+  "hcm": "띠엉 보아",
+  "means": [
+   "팁"
+  ],
+  "ex": "Đây là tiền boa cho chị.",
+  "exKo": "이건 팁이에요.",
+  "note": "",
+  "pack": "massage",
+  "lv": 2
+ },
+ {
+  "vi": "sân golf",
+  "hn": "썬 골프",
+  "hcm": "성 골프",
+  "means": [
+   "골프장"
+  ],
+  "ex": "Sân golf cách đây bao xa?",
+  "exKo": "골프장이 여기서 얼마나 멀어요?",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "gậy",
+  "hn": "거이",
+  "hcm": "거이",
+  "means": [
+   "골프채"
+  ],
+  "ex": "Cho tôi thuê một bộ gậy.",
+  "exKo": "골프채 한 세트 빌려 주세요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "bóng",
+  "hn": "봉",
+  "hcm": "봉",
+  "means": [
+   "공"
+  ],
+  "ex": "Cho tôi thêm vài quả bóng.",
+  "exKo": "공 몇 개 더 주세요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "lỗ",
+  "hn": "로",
+  "hcm": "로",
+  "means": [
+   "홀"
+  ],
+  "ex": "Chơi mười tám lỗ.",
+  "exKo": "18홀 칠게요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "caddy",
+  "hn": "깨디",
+  "hcm": "깨디",
+  "means": [
+   "캐디"
+  ],
+  "ex": "Cho tôi một caddy.",
+  "exKo": "캐디 한 명 주세요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "đánh",
+  "hn": "다잉",
+  "hcm": "단",
+  "means": [
+   "치다"
+  ],
+  "ex": "Anh đánh đẹp quá!",
+  "exKo": "멋지게 치셨네요!",
+  "note": "",
+  "pack": "golf",
+  "lv": 1
+ },
+ {
+  "vi": "phát bóng",
+  "hn": "팟 봉",
+  "hcm": "팍 봉",
+  "means": [
+   "티샷"
+  ],
+  "ex": "Đến lượt phát bóng của anh.",
+  "exKo": "당신의 티샷 차례예요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 2
+ },
+ {
+  "vi": "thắng",
+  "hn": "탕",
+  "hcm": "탕",
+  "means": [
+   "이기다"
+  ],
+  "ex": "Hôm nay anh thắng rồi.",
+  "exKo": "오늘은 당신이 이겼어요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 2
+ },
+ {
+  "vi": "phí sân",
+  "hn": "피 썬",
+  "hcm": "피 성",
+  "means": [
+   "그린피"
+  ],
+  "ex": "Phí sân là bao nhiêu?",
+  "exKo": "그린피가 얼마예요?",
+  "note": "",
+  "pack": "golf",
+  "lv": 2
+ },
+ {
+  "vi": "đặt giờ đánh",
+  "hn": "닷 저 다잉",
+  "hcm": "닥 여 단",
+  "means": [
+   "티타임 예약하다"
+  ],
+  "ex": "Tôi muốn đặt giờ đánh vào sáng mai.",
+  "exKo": "내일 아침 티타임을 예약하고 싶어요.",
+  "note": "",
+  "pack": "golf",
+  "lv": 3
+ },
+ {
+  "vi": "trường học",
+  "hn": "쯔엉 홉",
+  "hcm": "쯔엉 혹",
+  "means": [
+   "학교"
+  ],
+  "ex": "Con tôi học ở trường quốc tế.",
+  "exKo": "우리 아이는 국제학교에 다녀요.",
+  "note": "",
+  "pack": "school",
+  "lv": 1
+ },
+ {
+  "vi": "học sinh",
+  "hn": "홉 씽",
+  "hcm": "혹 씬",
+  "means": [
+   "학생"
+  ],
+  "ex": "Cô ấy là học sinh lớp mười.",
+  "exKo": "그녀는 고등학교 1학년이에요.",
+  "note": "lớp 10 = 고1",
+  "pack": "school",
+  "lv": 1
+ },
+ {
+  "vi": "lớp",
+  "hn": "럽",
+  "hcm": "럽",
+  "means": [
+   "반",
+   "학년"
+  ],
+  "ex": "Con tôi học lớp ba.",
+  "exKo": "우리 아이는 3학년이에요.",
+  "note": "",
+  "pack": "school",
+  "lv": 1
+ },
+ {
+  "vi": "bài tập",
+  "hn": "바이 떱",
+  "hcm": "바이 떱",
+  "means": [
+   "숙제"
+  ],
+  "ex": "Con làm bài tập chưa?",
+  "exKo": "숙제 했니?",
+  "note": "",
+  "pack": "school",
+  "lv": 1
+ },
+ {
+  "vi": "kỳ thi",
+  "hn": "끼 티",
+  "hcm": "끼 티",
+  "means": [
+   "시험"
+  ],
+  "ex": "Tuần sau có kỳ thi.",
+  "exKo": "다음 주에 시험이 있어요.",
+  "note": "",
+  "pack": "school",
+  "lv": 2
+ },
+ {
+  "vi": "điểm",
+  "hn": "디엠",
+  "hcm": "딤",
+  "means": [
+   "점수"
+  ],
+  "ex": "Điểm của con thế nào?",
+  "exKo": "아이 점수는 어때요?",
+  "note": "",
+  "pack": "school",
+  "lv": 2
+ },
+ {
+  "vi": "nghỉ học",
+  "hn": "응이 홉",
+  "hcm": "응이 혹",
+  "means": [
+   "결석하다",
+   "학교를 쉬다"
+  ],
+  "ex": "Hôm nay con nghỉ học vì bị sốt.",
+  "exKo": "오늘은 열이 나서 아이가 학교를 쉬어요.",
+  "note": "",
+  "pack": "school",
+  "lv": 2
+ },
+ {
+  "vi": "phụ huynh",
+  "hn": "푸 후잉",
+  "hcm": "푸 훈",
+  "means": [
+   "학부모"
+  ],
+  "ex": "Buổi họp phụ huynh vào thứ Sáu.",
+  "exKo": "학부모 모임은 금요일이에요.",
+  "note": "",
+  "pack": "school",
+  "lv": 3
+ },
+ {
+  "vi": "học phí",
+  "hn": "홉 피",
+  "hcm": "혹 피",
+  "means": [
+   "학비"
+  ],
+  "ex": "Học phí một năm là bao nhiêu?",
+  "exKo": "1년 학비가 얼마예요?",
+  "note": "",
+  "pack": "school",
+  "lv": 3
+ },
+ {
+  "vi": "giờ ra chơi",
+  "hn": "저 자 쩌이",
+  "hcm": "여 라 쩌이",
+  "means": [
+   "쉬는 시간"
+  ],
+  "ex": "Giờ ra chơi các em chơi ngoài sân.",
+  "exKo": "쉬는 시간에 아이들은 운동장에서 놀아요.",
+  "note": "",
+  "pack": "school",
+  "lv": 3
+ },
+ {
+  "vi": "sân bay",
+  "hn": "썬 바이",
+  "hcm": "성 바이",
+  "means": [
+   "공항"
+  ],
+  "ex": "Tôi ra sân bay đón khách.",
+  "exKo": "손님 마중하러 공항에 가요.",
+  "note": "đón = 마중하다, tiễn = 배웅하다",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "hộ chiếu",
+  "hn": "호 찌에우",
+  "hcm": "호 찌우",
+  "means": [
+   "여권"
+  ],
+  "ex": "Anh cho tôi xem hộ chiếu.",
+  "exKo": "여권을 보여 주세요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "vé máy bay",
+  "hn": "베 마이 바이",
+  "hcm": "예 마이 바이",
+  "means": [
+   "항공권"
+  ],
+  "ex": "Tôi đã đặt vé máy bay.",
+  "exKo": "항공권을 예약했어요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "hành lý",
+  "hn": "하잉 리",
+  "hcm": "한 리",
+  "means": [
+   "짐",
+   "수하물"
+  ],
+  "ex": "Hành lý của tôi ở đâu?",
+  "exKo": "제 짐이 어디 있어요?",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "khách sạn",
+  "hn": "카익 싼",
+  "hcm": "캇 상",
+  "means": [
+   "호텔"
+  ],
+  "ex": "Tôi đặt phòng ở khách sạn này.",
+  "exKo": "이 호텔에 방을 예약했어요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "nhà vệ sinh",
+  "hn": "냐 베 씽",
+  "hcm": "냐 예 씬",
+  "means": [
+   "화장실"
+  ],
+  "ex": "Nhà vệ sinh ở đâu ạ?",
+  "exKo": "화장실이 어디예요?",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "đặt phòng",
+  "hn": "닷 퐁",
+  "hcm": "닥 퐁",
+  "means": [
+   "방을 예약하다"
+  ],
+  "ex": "Tôi muốn đặt phòng hai đêm.",
+  "exKo": "2박 예약하고 싶어요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 1
+ },
+ {
+  "vi": "mất ví",
+  "hn": "멋 비",
+  "hcm": "먹 이",
+  "means": [
+   "지갑을 잃어버리다"
+  ],
+  "ex": "Tôi bị mất ví rồi.",
+  "exKo": "지갑을 잃어버렸어요.",
+  "note": "bị + 동사 = (안 좋은 일을) 당하다. ví = 지갑",
+  "pack": "travel",
+  "lv": 2
+ },
+ {
+  "vi": "chuyến bay",
+  "hn": "쭈옌 바이",
+  "hcm": "쭈잉 바이",
+  "means": [
+   "항공편",
+   "비행편"
+  ],
+  "ex": "Chuyến bay bị hoãn rồi.",
+  "exKo": "항공편이 지연됐어요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 2
+ },
+ {
+  "vi": "cửa ra máy bay",
+  "hn": "끄어 자 마이 바이",
+  "hcm": "끄어 라 마이 바이",
+  "means": [
+   "탑승구"
+  ],
+  "ex": "Cửa ra máy bay số mười hai ở đâu?",
+  "exKo": "12번 탑승구가 어디예요?",
+  "note": "",
+  "pack": "travel",
+  "lv": 2
+ },
+ {
+  "vi": "bản đồ",
+  "hn": "반 도",
+  "hcm": "방 도",
+  "means": [
+   "지도"
+  ],
+  "ex": "Anh chỉ giúp tôi trên bản đồ nhé.",
+  "exKo": "지도에서 알려 주세요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 2
+ },
+ {
+  "vi": "làm thủ tục",
+  "hn": "람 투 뚝",
+  "hcm": "람 투 뚝",
+  "means": [
+   "수속하다",
+   "체크인하다"
+  ],
+  "ex": "Tôi muốn làm thủ tục nhận phòng.",
+  "exKo": "체크인하고 싶어요.",
+  "note": "",
+  "pack": "travel",
+  "lv": 3
+ },
+ {
+  "vi": "ngày",
+  "hn": "응아이",
+  "hcm": "응아이",
+  "means": [
+   "날",
+   "일(日)"
+  ],
+  "ex": "Hôm nay là ngày mười.",
+  "exKo": "오늘은 10일이에요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 1
+ },
+ {
+  "vi": "tuần",
+  "hn": "뚜언",
+  "hcm": "뚱",
+  "means": [
+   "주(週)"
+  ],
+  "ex": "Tuần này tôi bận.",
+  "exKo": "이번 주에는 바빠요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 1
+ },
+ {
+  "vi": "tháng",
+  "hn": "탕",
+  "hcm": "탕",
+  "means": [
+   "달",
+   "월"
+  ],
+  "ex": "Tháng này có nhiều việc.",
+  "exKo": "이번 달에는 일이 많아요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 1
+ },
+ {
+  "vi": "năm",
+  "hn": "남",
+  "hcm": "남",
+  "means": [
+   "해",
+   "년"
+  ],
+  "ex": "Năm nay tôi sang Việt Nam.",
+  "exKo": "올해 베트남에 왔어요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 1
+ },
+ {
+  "vi": "Tết",
+  "hn": "뗏",
+  "hcm": "떽",
+  "means": [
+   "설(음력설)"
+  ],
+  "ex": "Tết này anh có về Hàn Quốc không?",
+  "exKo": "이번 설에 한국에 가요?",
+  "note": "베트남 최대 명절, 1주일 이상 쉼",
+  "pack": "calendar",
+  "lv": 2
+ },
+ {
+  "vi": "ngày lễ",
+  "hn": "응아이 레",
+  "hcm": "응아이 레",
+  "means": [
+   "공휴일"
+  ],
+  "ex": "Ngày lễ công ty nghỉ.",
+  "exKo": "공휴일에는 회사가 쉬어요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 2
+ },
+ {
+  "vi": "lì xì",
+  "hn": "리 씨",
+  "hcm": "리 씨",
+  "means": [
+   "세뱃돈(빨간 봉투)"
+  ],
+  "ex": "Trẻ con thích nhận lì xì.",
+  "exKo": "아이들은 세뱃돈 받는 걸 좋아해요.",
+  "note": "nhận = 받다. 직원에게도 설에 lì xì를 줌",
+  "pack": "calendar",
+  "lv": 3
+ },
+ {
+  "vi": "cuối tháng",
+  "hn": "꾸오이 탕",
+  "hcm": "꾸이 탕",
+  "means": [
+   "월말"
+  ],
+  "ex": "Cuối tháng tôi về Hàn Quốc.",
+  "exKo": "월말에 한국에 돌아가요.",
+  "note": "",
+  "pack": "calendar",
+  "lv": 3
+ },
+ {
+  "vi": "muộn",
+  "hn": "무온",
+  "hcm": "뭉",
+  "means": [
+   "늦다"
+  ],
+  "ex": "Xin lỗi, tôi đến muộn.",
+  "exKo": "늦어서 죄송합니다.",
+  "note": "남부에서는 trễ를 더 많이 씀",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "mấy giờ",
+  "hn": "머이 저",
+  "hcm": "머이 여",
+  "means": [
+   "몇 시"
+  ],
+  "ex": "Bây giờ là mấy giờ?",
+  "exKo": "지금 몇 시예요?",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "sớm",
+  "hn": "썸",
+  "hcm": "썸",
+  "means": [
+   "이르다",
+   "일찍"
+  ],
+  "ex": "Hôm nay tôi đến sớm.",
+  "exKo": "오늘은 일찍 왔어요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "phút",
+  "hn": "풋",
+  "hcm": "푹",
+  "means": [
+   "분"
+  ],
+  "ex": "Đợi tôi mười phút.",
+  "exKo": "10분만 기다려 주세요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "tiếng",
+  "hn": "띠엥",
+  "hcm": "띵",
+  "means": [
+   "시간(길이)"
+  ],
+  "ex": "Mất khoảng hai tiếng.",
+  "exKo": "두 시간쯤 걸려요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "buổi sáng",
+  "hn": "부오이 쌍",
+  "hcm": "부이 상",
+  "means": [
+   "아침",
+   "오전"
+  ],
+  "ex": "Buổi sáng tôi tập thể dục.",
+  "exKo": "아침에 운동해요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "buổi chiều",
+  "hn": "부오이 찌에우",
+  "hcm": "부이 찌우",
+  "means": [
+   "오후"
+  ],
+  "ex": "Buổi chiều tôi có cuộc họp.",
+  "exKo": "오후에 회의가 있어요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "buổi tối",
+  "hn": "부오이 또이",
+  "hcm": "부이 또이",
+  "means": [
+   "저녁",
+   "밤"
+  ],
+  "ex": "Buổi tối tôi ở nhà.",
+  "exKo": "저녁에는 집에 있어요.",
+  "note": "",
+  "pack": "time",
+  "lv": 1
+ },
+ {
+  "vi": "đúng giờ",
+  "hn": "둥 저",
+  "hcm": "둥 여",
+  "means": [
+   "제시간에",
+   "정시"
+  ],
+  "ex": "Xin lỗi, tôi không đến đúng giờ được.",
+  "exKo": "죄송해요, 제시간에 못 가요.",
+  "note": "đúng = 맞다, giờ = 시간",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "khoảng",
+  "hn": "코앙",
+  "hcm": "쾅",
+  "means": [
+   "약",
+   "~쯤"
+  ],
+  "ex": "Khoảng ba giờ chiều.",
+  "exKo": "오후 3시쯤이에요.",
+  "note": "",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "rưỡi",
+  "hn": "즈어이",
+  "hcm": "르이",
+  "means": [
+   "반(~시 반)"
+  ],
+  "ex": "Tám giờ rưỡi họp.",
+  "exKo": "8시 반에 회의해요.",
+  "note": "",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "bao lâu",
+  "hn": "바오 러우",
+  "hcm": "바오 러우",
+  "means": [
+   "얼마나(기간)"
+  ],
+  "ex": "Anh ở Việt Nam bao lâu rồi?",
+  "exKo": "베트남에 산 지 얼마나 됐어요?",
+  "note": "",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "bị trễ",
+  "hn": "비 쩨",
+  "hcm": "비 쩨",
+  "means": [
+   "늦다(남부에서 흔함)"
+  ],
+  "ex": "Xin lỗi, tôi bị trễ.",
+  "exKo": "죄송해요, 늦었어요.",
+  "note": "",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "ngay bây giờ",
+  "hn": "응아이 버이 저",
+  "hcm": "응아이 버이 여",
+  "means": [
+   "지금 바로"
+  ],
+  "ex": "Làm ngay bây giờ nhé.",
+  "exKo": "지금 바로 해 주세요.",
+  "note": "",
+  "pack": "time",
+  "lv": 2
+ },
+ {
+  "vi": "kém",
+  "hn": "껨",
+  "hcm": "껨",
+  "means": [
+   "~분 전"
+  ],
+  "ex": "Bây giờ là chín giờ kém mười.",
+  "exKo": "지금은 9시 10분 전이에요.",
+  "note": "",
+  "pack": "time",
+  "lv": 3
+ },
+ {
+  "vi": "sốt",
+  "hn": "쏫",
+  "hcm": "속",
+  "means": [
+   "열이 나다"
+  ],
+  "ex": "Tôi đau họng và bị sốt.",
+  "exKo": "목이 아프고 열이 나요.",
+  "note": "đau họng = 목이 따갑다",
+  "pack": "hospital",
+  "lv": 1
+ },
+ {
+  "vi": "đau bụng",
+  "hn": "다우 붕",
+  "hcm": "다우 붕",
+  "means": [
+   "배가 아프다"
+  ],
+  "ex": "Tôi bị đau bụng từ sáng.",
+  "exKo": "아침부터 배가 아파요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 1
+ },
+ {
+  "vi": "ho",
+  "hn": "호",
+  "hcm": "호",
+  "means": [
+   "기침하다"
+  ],
+  "ex": "Tôi bị ho hai ngày rồi.",
+  "exKo": "이틀째 기침해요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 1
+ },
+ {
+  "vi": "cảm cúm",
+  "hn": "깜 꿈",
+  "hcm": "깜 꿈",
+  "means": [
+   "감기"
+  ],
+  "ex": "Tôi bị cảm cúm.",
+  "exKo": "감기에 걸렸어요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 1
+ },
+ {
+  "vi": "thuốc",
+  "hn": "투옥",
+  "hcm": "투억",
+  "means": [
+   "약"
+  ],
+  "ex": "Cho tôi thuốc giảm đau.",
+  "exKo": "진통제 주세요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 1
+ },
+ {
+  "vi": "hiệu thuốc",
+  "hn": "히에우 투옥",
+  "hcm": "히우 투억",
+  "means": [
+   "약국"
+  ],
+  "ex": "Hiệu thuốc gần nhất ở đâu?",
+  "exKo": "가장 가까운 약국이 어디예요?",
+  "note": "thuốc = 약. 남부는 nhà thuốc",
+  "pack": "hospital",
+  "lv": 2
+ },
+ {
+  "vi": "khám bệnh",
+  "hn": "캄 베잉",
+  "hcm": "캄 번",
+  "means": [
+   "진찰받다"
+  ],
+  "ex": "Tôi muốn khám bệnh.",
+  "exKo": "진찰받고 싶어요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 2
+ },
+ {
+  "vi": "bảo hiểm",
+  "hn": "바오 히엠",
+  "hcm": "바오 힘",
+  "means": [
+   "보험"
+  ],
+  "ex": "Tôi có bảo hiểm y tế.",
+  "exKo": "의료보험이 있어요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 2
+ },
+ {
+  "vi": "cấp cứu",
+  "hn": "껍 끄우",
+  "hcm": "껍 끄우",
+  "means": [
+   "응급",
+   "구급"
+  ],
+  "ex": "Gọi xe cấp cứu giúp tôi!",
+  "exKo": "구급차 좀 불러 주세요!",
+  "note": "베트남 구급 전화 115",
+  "pack": "hospital",
+  "lv": 3
+ },
+ {
+  "vi": "công an",
+  "hn": "꽁 안",
+  "hcm": "꽁 앙",
+  "means": [
+   "경찰"
+  ],
+  "ex": "Tôi phải báo công an.",
+  "exKo": "경찰에 신고해야 해요.",
+  "note": "báo = 알리다, 신고하다. 경찰 전화 113",
+  "pack": "hospital",
+  "lv": 3
+ },
+ {
+  "vi": "tiêm",
+  "hn": "띠엠",
+  "hcm": "띰",
+  "means": [
+   "주사",
+   "접종"
+  ],
+  "ex": "Tôi cần đi tiêm phòng.",
+  "exKo": "예방접종을 받아야 해요.",
+  "note": "",
+  "pack": "hospital",
+  "lv": 3
+ },
+ {
+  "vi": "gọi xe cấp cứu",
+  "hn": "고이 쎄 껍 끄우",
+  "hcm": "고이 쎄 껍 끄우",
+  "means": [
+   "구급차를 부르다"
+  ],
+  "ex": "Gọi xe cấp cứu giúp tôi!",
+  "exKo": "구급차 불러 주세요!",
+  "note": "",
+  "pack": "hospital",
+  "lv": 3
+ },
+ {
+  "vi": "cứu tôi với",
+  "hn": "끄우 또이 버이",
+  "hcm": "끄우 또이 여이",
+  "means": [
+   "살려 주세요",
+   "도와주세요"
+  ],
+  "ex": "Cứu tôi với!",
+  "exKo": "살려 주세요!",
+  "note": "",
+  "pack": "hospital",
+  "lv": 3
+ },
+ {
+  "vi": "khách hàng",
+  "hn": "카익 항",
+  "hcm": "캇 항",
+  "means": [
+   "고객"
+  ],
+  "ex": "Hôm nay tôi gặp khách hàng doanh nghiệp.",
+  "exKo": "오늘 기업 고객을 만나요.",
+  "note": "doanh nghiệp = 기업, cá nhân = 개인",
+  "pack": "office",
+  "lv": 1
+ },
+ {
+  "vi": "cuộc họp",
+  "hn": "꾸옥 홉",
+  "hcm": "꾸억 홉",
+  "means": [
+   "회의"
+  ],
+  "ex": "Cuộc họp bắt đầu lúc mấy giờ?",
+  "exKo": "회의는 몇 시에 시작해요?",
+  "note": "cuộc = 행사·일을 세는 말 (cuộc gọi 통화)",
+  "pack": "office",
+  "lv": 1
+ },
+ {
+  "vi": "đồng nghiệp",
+  "hn": "동 응이엡",
+  "hcm": "동 응이엡",
+  "means": [
+   "동료"
+  ],
+  "ex": "Đồng nghiệp của tôi rất tốt.",
+  "exKo": "제 동료는 정말 좋아요.",
+  "note": "",
+  "pack": "office",
+  "lv": 1
+ },
+ {
+  "vi": "sếp",
+  "hn": "셉",
+  "hcm": "셉",
+  "means": [
+   "상사"
+  ],
+  "ex": "Sếp tôi đang họp.",
+  "exKo": "상사는 회의 중이에요.",
+  "note": "",
+  "pack": "office",
+  "lv": 1
+ },
+ {
+  "vi": "gửi email",
+  "hn": "그이 이 메오",
+  "hcm": "그이 이 메오",
+  "means": [
+   "이메일을 보내다"
+  ],
+  "ex": "Tôi gửi email cho anh rồi.",
+  "exKo": "이메일 보냈어요.",
+  "note": "",
+  "pack": "office",
+  "lv": 1
+ },
+ {
+  "vi": "hợp đồng",
+  "hn": "헙 동",
+  "hcm": "헙 동",
+  "means": [
+   "계약",
+   "계약서"
+  ],
+  "ex": "Anh ký hợp đồng ở đây nhé.",
+  "exKo": "여기에 계약서 서명해 주세요.",
+  "note": "ký = 서명하다",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "trả lời",
+  "hn": "짜 러이",
+  "hcm": "짜 러이",
+  "means": [
+   "대답하다",
+   "회신하다"
+  ],
+  "ex": "Anh trả lời email giúp tôi nhé.",
+  "exKo": "저 대신 이메일 답장 좀 해 주세요.",
+  "note": "hỏi = 묻다 ↔ trả lời = 대답하다",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "gấp",
+  "hn": "겁",
+  "hcm": "겁",
+  "means": [
+   "급하다"
+  ],
+  "ex": "Việc này gấp lắm.",
+  "exKo": "이 일은 아주 급해요.",
+  "note": "Không gấp đâu. = 급하지 않아요.",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "nghỉ việc",
+  "hn": "응이 비엑",
+  "hcm": "응이 이억",
+  "means": [
+   "퇴사하다",
+   "그만두다"
+  ],
+  "ex": "Tháng sau chị ấy nghỉ việc.",
+  "exKo": "그녀는 다음 달에 퇴사해요.",
+  "note": "nghỉ = 쉬다, việc = 일",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "tăng ca",
+  "hn": "땅 까",
+  "hcm": "땅 까",
+  "means": [
+   "야근하다",
+   "초과근무"
+  ],
+  "ex": "Tối nay tôi phải tăng ca.",
+  "exKo": "오늘 밤에 야근해야 해요.",
+  "note": "ca = 근무 교대(shift)",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "hạn chót",
+  "hn": "한 쫏",
+  "hcm": "항 쪽",
+  "means": [
+   "마감일"
+  ],
+  "ex": "Hạn chót là thứ Sáu.",
+  "exKo": "마감은 금요일이에요.",
+  "note": "",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "đơn hàng",
+  "hn": "던 항",
+  "hcm": "덩 항",
+  "means": [
+   "주문서",
+   "오더"
+  ],
+  "ex": "Đơn hàng này gấp lắm.",
+  "exKo": "이 주문은 아주 급해요.",
+  "note": "",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "giao hàng",
+  "hn": "자오 항",
+  "hcm": "야오 항",
+  "means": [
+   "배송하다",
+   "납품하다"
+  ],
+  "ex": "Khi nào giao hàng?",
+  "exKo": "언제 배송돼요?",
+  "note": "",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "ký hợp đồng",
+  "hn": "끼 헙 동",
+  "hcm": "끼 헙 동",
+  "means": [
+   "계약을 체결하다"
+  ],
+  "ex": "Chúng ta sẽ ký hợp đồng vào tuần sau.",
+  "exKo": "다음 주에 계약을 체결할 거예요.",
+  "note": "",
+  "pack": "office",
+  "lv": 2
+ },
+ {
+  "vi": "hóa đơn đỏ",
+  "hn": "화 던 도",
+  "hcm": "와 덩 도",
+  "means": [
+   "세금계산서(VAT 영수증)"
+  ],
+  "ex": "Cho tôi xin hóa đơn đỏ nhé.",
+  "exKo": "세금계산서 발행해 주세요.",
+  "note": "회사 경비 처리할 때 필수 표현. hóa đơn = 영수증·계산서",
+  "pack": "office",
+  "lv": 3
+ },
+ {
+  "vi": "doanh thu",
+  "hn": "조아잉 투",
+  "hcm": "요안 투",
+  "means": [
+   "매출"
+  ],
+  "ex": "Doanh thu tháng này tăng 10%.",
+  "exKo": "이번 달 매출이 10% 늘었어요.",
+  "note": "tăng = 늘다, giảm = 줄다",
+  "pack": "office",
+  "lv": 3
+ },
+ {
+  "vi": "lợi nhuận",
+  "hn": "러이 뉴언",
+  "hcm": "러이 늉",
+  "means": [
+   "이익",
+   "이윤"
+  ],
+  "ex": "Lợi nhuận năm nay tốt hơn năm ngoái.",
+  "exKo": "올해 이익이 작년보다 좋아요.",
+  "note": "형용사 + hơn = 더 ~하다 (비교)",
+  "pack": "office",
+  "lv": 3
+ },
+ {
+  "vi": "duyệt",
+  "hn": "주옛",
+  "hcm": "유옉",
+  "means": [
+   "결재하다",
+   "승인하다"
+  ],
+  "ex": "Giám đốc đã duyệt chưa?",
+  "exKo": "사장님이 결재하셨어요?",
+  "note": "đã ~ chưa? = ~했어요?",
+  "pack": "office",
+  "lv": 3
+ },
+ {
+  "vi": "tiến độ",
+  "hn": "띠엔 도",
+  "hcm": "띠엉 도",
+  "means": [
+   "진행 상황"
+  ],
+  "ex": "Tiến độ dự án thế nào?",
+  "exKo": "프로젝트 진행 상황은 어때요?",
+  "note": "",
+  "pack": "office",
+  "lv": 3
+ },
+ {
+  "vi": "đàm phán",
+  "hn": "담 판",
+  "hcm": "담 판",
+  "means": [
+   "협상하다"
+  ],
+  "ex": "Hai bên đang đàm phán giá.",
+  "exKo": "양측이 가격을 협상하고 있어요.",
+  "note": "",
+  "pack": "office",
+  "lv": 3
+ }
 ]

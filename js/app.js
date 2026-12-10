@@ -151,6 +151,7 @@ document.getElementById('tabs').addEventListener('click', e => {
 async function loadWords() {
   const res = await fetch('words.json', { cache: 'no-cache' });
   const data = await res.json();
+  ctx.packs = data.packs || [];
   return data.items;
 }
 

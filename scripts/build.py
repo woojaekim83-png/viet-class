@@ -1,4 +1,4 @@
-"""엑셀 단어장(data/vocab.xlsx) + 중요표현(data/extras.json) → words.json + 음성 파일(audio/*.mp3)
+"""엑셀 단어장(data/vocab.xlsx) + 수업외 중요표현(data/extras.json, 꾸러미는 data/packs.json) → words.json + 음성 파일(audio/*.mp3)
 
 사용법 (viet-class 폴더에서):
     python scripts/build.py            # words.json + 새 음성 파일 생성
@@ -76,6 +76,7 @@ def merge(vocab, extras, added_map, today):
                 "means": row.get("means", []), "ex": ex, "exKo": row.get("exKo", ""),
                 "note": row.get("note", ""), "extra": is_extra, "fixed": bool(row.get("fixed")),
                 "kind": classify(vi), "added": added_map[iid],
+                "pack": row.get("pack", ""), "lv": row.get("lv", 0),
                 "say": say,
                 "audio": "n-" + audio_name(say) if say else None,
                 "exAudio": "n-" + audio_name(ex) if ex else None,
@@ -137,6 +138,7 @@ def main(argv):
     first_run = not added
     vocab = read_vocab(ROOT / "data" / "vocab.xlsx")
     extras = json.loads((ROOT / "data" / "extras.json").read_text("utf-8"))
+    packs = json.loads((ROOT / "data" / "packs.json").read_text("utf-8"))
     items = merge(vocab, extras, added, today)
     if first_run:  # 처음 만들 때는 기존 단어 전체를 '최근 추가'로 보이지 않게 기준일 하나로
         for k in added:
@@ -146,7 +148,7 @@ def main(argv):
     added_path.write_text(json.dumps(added, ensure_ascii=False, indent=1), "utf-8")
     version = hashlib.sha1(json.dumps(items, ensure_ascii=False).encode()).hexdigest()[:10]
     (ROOT / "words.json").write_text(
-        json.dumps({"version": version, "items": items}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        json.dumps({"version": version, "packs": packs, "items": items}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"words.json: 엑셀 {len(vocab)}개 + 중요표현 {len(extras)}개 (버전 {version})")
     # 음성(북부 n-*.mp3·남부 s-*.mp3)은 v-tts로 만든다: python scripts/build_voices.py --vtts <v-tts 폴더>
     missing = sum(1 for it in items for k in ("audio", "exAudio") if it[k] and not (ROOT / "audio" / it[k]).exists())
