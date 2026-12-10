@@ -72,7 +72,7 @@ export function picker(root, ctx, data, back, openScene) {
 }
 
 // ── 장면 진행 ──
-export function play(root, ctx, data, sceneId, { mission = false, back, again }) {
+export function play(root, ctx, data, sceneId, { mission = false, back, again, go }) {
   const scene = allScenes(data).find(s => s.id === sceneId);
   const { esc } = ctx;
   const south = () => store.get('region', 'north') === 'south';
@@ -138,6 +138,7 @@ export function play(root, ctx, data, sceneId, { mission = false, back, again })
 
   const result = () => {
     const perfect = mistakes === 0;
+    const sib = scene.place.scenes, nextScene = sib[sib.findIndex(x => x.id === scene.id) + 1] || null;
     const prog = store.get('scenes', {});
     const first = !prog[scene.id]?.best;
     let missionLine = '', gain = 0;
@@ -162,11 +163,15 @@ export function play(root, ctx, data, sceneId, { mission = false, back, again })
         ? `<p>모든 대화를 한 번에 성공했어요<br><b>+${gain} XP</b>${first ? ' (첫 완료 보너스 포함)' : ''}</p>${missionLine}`
         : `<p>실수가 ${mistakes}번 있었어요.<br>XP는 <b>실수 없이 끝까지</b> 해야 쌓여요.<br><span class="muted">성공하면 +${full} XP${mission ? ' + 미션 보너스 ' + MISSION_XP : ''}</span></p>`}
       ${mission && info.done ? `<p class="muted">🔥 미션 ${info.streak}일 연속</p>` : ''}</div>
-      <div class="row"><button class="btn sec" data-e="list" style="flex:1">장면 목록</button><button class="btn" data-e="again" style="flex:1">${perfect ? '다시 해 보기' : '다시 도전'}</button></div>`;
+      ${nextScene ? `<p class="muted" style="text-align:center">다음 장면 · <b>${esc(nextScene.title)}</b></p>` : `<p class="muted" style="text-align:center">🎉 ${esc(scene.place.name)} 장면을 모두 둘러봤어요</p>`}
+      <div class="row" style="flex-wrap:wrap">${nextScene ? `<button class="btn ${perfect ? '' : 'sec'}" data-e="next" style="flex:1 1 100%;margin-bottom:8px">다음 시나리오 ▶</button>` : ''}
+        <button class="btn sec" data-e="list" style="flex:1">장면 목록</button><button class="btn ${perfect || nextScene ? 'sec' : ''}" data-e="again" style="flex:1">${perfect ? '다시 해 보기' : '다시 도전'}</button></div>`;
     root.onclick = e => {
       const b = e.target.closest('[data-e]'); if (!b) return;
       root.onclick = null;
-      b.dataset.e === 'again' ? again(scene.id) : back();
+      if (b.dataset.e === 'next') go(nextScene.id);
+      else if (b.dataset.e === 'again') again(scene.id);
+      else back();
     };
   };
 

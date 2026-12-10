@@ -57,7 +57,7 @@ async function openScenes(root, ctx, sceneId = null, mission = false) {
   const toMenu = () => menu(root, ctx);
   const toList = () => scenes.picker(root, ctx, data, toMenu, id => openScenes(root, ctx, id));
   if (!sceneId) return toList();
-  scenes.play(root, ctx, data, sceneId, { mission, back: mission ? toMenu : toList, again: id => openScenes(root, ctx, id, mission) });
+  scenes.play(root, ctx, data, sceneId, { mission, back: mission ? toMenu : toList, again: id => openScenes(root, ctx, id, mission), go: id => openScenes(root, ctx, id) });
 }
 
 const backBar = (title, right = '') => `<div class="q-top"><button class="icon-btn" data-back>✕</button><b style="color:var(--ink)">${title}</b><span>${right}</span></div>`;
