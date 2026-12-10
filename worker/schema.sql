@@ -4,3 +4,5 @@ CREATE INDEX IF NOT EXISTS scores_week ON scores(week);
 CREATE INDEX IF NOT EXISTS scores_dev_ts ON scores(device, ts);
 CREATE TABLE IF NOT EXISTS snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), json TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS hall (week TEXT PRIMARY KEY, json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS pin_try (nick TEXT NOT NULL, ts INTEGER NOT NULL);
+-- 기존 서버는 한 번만:  ALTER TABLE players ADD COLUMN pin TEXT;

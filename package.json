@@ -1,4 +1,4 @@
 {
   "type": "module",
-  "scripts": { "test": "node --test tests/core.test.mjs worker/test/logic.test.mjs" }
+  "scripts": { "test": "node --test tests/core.test.mjs worker/test/logic.test.mjs worker/test/pin.test.mjs" }
 }

@@ -41,6 +41,7 @@ function nickForm(root, ctx, current = '') {
     <div class="card">
       <p style="margin-top:0">순위표에는 <b>직접 정한 닉네임</b>만 보입니다. 실명은 받지 않아요.</p>
       <input type="text" id="nk" maxlength="12" placeholder="닉네임 (2~12자)" value="${ctx.esc(current)}">
+      ${current ? '' : '<input type="tel" id="nkpin" maxlength="6" inputmode="numeric" placeholder="이어받기 코드 (숫자 6자리)" style="margin-top:8px"><p class="muted">🔑 다른 기기에서 같은 닉네임+코드로 점수를 이어받을 수 있어요.</p>'}
       <p class="muted">순위는 매시간 정각에 새로 게시되고, 매주 1~3등은 명예의 전당에 영구히 남습니다.</p>
       <button class="btn block" id="nkok">이 닉네임으로 참가</button>
       ${current ? '<button class="btn sec block" id="nkcancel" style="margin-top:8px">취소</button>' : ''}
@@ -50,13 +51,17 @@ function nickForm(root, ctx, current = '') {
   root.querySelector('#nkok').addEventListener('click', async () => {
     const nickname = input.value.trim();
     if ([...nickname].length < 2) return ctx.toast('닉네임은 2자 이상으로 정해 주세요');
+    const pin = root.querySelector('#nkpin')?.value.trim() || undefined;
+    if (!current && !/^\d{6}$/.test(pin || '')) return ctx.toast('이어받기 코드는 숫자 6자리로 정해 주세요');
     try {
       const res = await fetch(API + '/api/nickname', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deviceId: deviceId(), nickname }),
+        body: JSON.stringify({ deviceId: deviceId(), nickname, pin }),
       });
       const data = await res.json();
       if (!res.ok) return ctx.toast(data.error || '닉네임을 저장하지 못했어요');
+      if (data.device) store.set('device', data.device);
+      if (pin) store.set('pinSet', 1);
       store.set('nick', data.nick);
       ctx.toast(`${data.nick} 님, 환영합니다!`);
       flush();
@@ -84,6 +89,11 @@ export async function render(root, ctx) {
       <div><div class="muted">이번 주 내 XP (이 기기)</div><b style="font-size:22px">${s.weekXp} XP</b></div>
       <div style="text-align:right"><div class="muted">연속 학습</div><b style="font-size:22px">🔥 ${s.streak}일</b></div>
     </div>
+    <div class="card" id="pincard" hidden style="background:var(--yellow);border:0">
+      <b>🔑 이어받기 코드를 만들어 두세요</b>
+      <p class="muted" style="margin:4px 0 8px">폰을 바꾸거나 카톡·크롬 등 다른 곳에서 열어도 <b>같은 닉네임 + 코드</b>로 점수가 이어져요.</p>
+      <div class="row" style="gap:8px"><input type="tel" id="pinset" maxlength="6" inputmode="numeric" placeholder="숫자 6자리" style="flex:1"><button class="btn" id="pinok">저장</button></div>
+    </div>
     <p class="muted" id="pend"></p>
     <div class="chips" id="bt">
       <button class="chip ${tab === 'total' ? 'on' : ''}" data-b="total">누적</button>
@@ -92,6 +102,20 @@ export async function render(root, ctx) {
     <div id="bb"><div class="empty">불러오는 중…</div></div>`;
   root.querySelector('#chg').addEventListener('click', () => nickForm(root, ctx, nick));
   const bb = root.querySelector('#bb');
+  if (!store.get('pinSet')) {
+    fetch(API + '/api/me?device=' + deviceId()).then(r => r.json()).then(d => {
+      if (d.hasPin) store.set('pinSet', 1); else root.querySelector('#pincard').hidden = false;
+    }).catch(() => {});
+    root.querySelector('#pinok').addEventListener('click', async () => {
+      const pin = root.querySelector('#pinset').value.trim();
+      if (!/^\d{6}$/.test(pin)) return ctx.toast('숫자 6자리로 정해 주세요');
+      try {
+        const res = await fetch(API + '/api/pin', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceId: deviceId(), pin }) });
+        if (!res.ok) return ctx.toast((await res.json()).error || '저장하지 못했어요');
+        store.set('pinSet', 1); root.querySelector('#pincard').hidden = true; ctx.toast('이어받기 코드를 저장했어요 🔑');
+      } catch { ctx.toast('순위 서버에 연결할 수 없어요'); }
+    });
+  }
   let data;
   const draw = () => {
     if (!data) return;
