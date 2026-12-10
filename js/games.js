@@ -1,5 +1,6 @@
 import { makeQuestion, shuffle, toneVariants, strip } from './core.js';
 import { setRange, rangeItems } from './quiz.js';
+import * as scenes from './scenes.js';
 
 let timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -13,8 +14,11 @@ function menu(root, ctx) {
   const due = rangeItems(ctx, 'due').length;
   root.innerHTML = `
     <h2>게임</h2>
+    <div id="mission-box"></div>
     <p class="muted">게임 점수는 모두 XP로 쌓여 이번 주 순위에 반영됩니다.</p>
     <div class="menu">
+      <button class="tile t-sky wide" data-g="scene"><span class="em">📍</span><b>상황극 · 생존 베트남어</b>
+        <small>택시·식당·마사지·백화점·공항… 현지인의 말에 알맞게 답하며 대화를 이어 가요</small></button>
       <button class="tile t-bold" data-g="speed"><span class="em">⚡</span><b>60초 스피드 퀴즈</b>
         <small>60초 동안 최대한 많이! 3연속 정답마다 콤보 보너스 +5 · 최고 ${best.speed || 0}점</small></button>
       <button class="tile t-rose" data-g="memory"><span class="em">🃏</span><b>짝맞추기</b>
@@ -24,8 +28,18 @@ function menu(root, ctx) {
       <button class="tile t-mint" data-g="review"><span class="em">⏰</span><b>오늘의 복습 ${due}</b>
         <small>틀렸던 단어를 잊어버릴 때쯤 다시 (다음날→3일→7일→14일)</small></button>
     </div>`;
+  scenes.loadScenes().then(data => {
+    const box = root.querySelector('#mission-box');
+    if (!box) return;
+    box.innerHTML = scenes.missionCard(data);
+    box.addEventListener('click', e => {
+      const m = e.target.closest('[data-mission]');
+      if (m) openScenes(root, ctx, m.dataset.mission, true);
+    });
+  }).catch(() => {});
   root.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
     const g = b.dataset.g;
+    if (g === 'scene') openScenes(root, ctx);
     if (g === 'speed') speed(root, ctx);
     if (g === 'memory') memory(root, ctx);
     if (g === 'tone') tone(root, ctx);
@@ -34,6 +48,16 @@ function menu(root, ctx) {
       setRange('due'); ctx.go('quiz');
     }
   }));
+}
+
+// 상황극(장면 목록 → 대화) 열기. sceneId 가 있으면 그 장면을 바로 시작, mission 이면 오늘의 미션
+async function openScenes(root, ctx, sceneId = null, mission = false) {
+  stopAll();
+  const data = await scenes.loadScenes();
+  const toMenu = () => menu(root, ctx);
+  const toList = () => scenes.picker(root, ctx, data, toMenu, id => openScenes(root, ctx, id));
+  if (!sceneId) return toList();
+  scenes.play(root, ctx, data, sceneId, { mission, back: mission ? toMenu : toList, again: id => openScenes(root, ctx, id, mission) });
 }
 
 const backBar = (title, right = '') => `<div class="q-top"><button class="icon-btn" data-back>✕</button><b style="color:var(--ink)">${title}</b><span>${right}</span></div>`;

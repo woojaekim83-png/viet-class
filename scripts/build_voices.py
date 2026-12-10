@@ -11,6 +11,7 @@ words.json에 audio·audioS(예문은 exAudio·exAudioS)를 기록한다. 이미
 모델 라이선스: CC BY-NC 4.0 (출처 표기 필요, 비영리만) — https://github.com/tronghieuit/v-tts
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -85,6 +86,23 @@ def main():
             if it.get(key) and text:
                 jobs[base(it[key])] = text
 
+    # 상황극(scenes.json)의 모든 대사도 같은 방식으로: 대사마다 해시 h 를 기록
+    spath = ROOT / "scenes.json"
+    scenes = json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else None
+
+    def scene_lines(sc):
+        for place in sc["places"]:
+            for scene in place["scenes"]:
+                for st in scene["steps"]:
+                    yield st["n"]
+                    yield from st["o"]
+                yield scene["end"]
+
+    if scenes:
+        for line in scene_lines(scenes):
+            line["h"] = hashlib.sha1(line["vi"].encode("utf-8")).hexdigest()[:12] + ".mp3"
+            jobs[line["h"]] = line["vi"]
+
     todo = [(pre, spk, n, t) for n, t in jobs.items() for pre, spk in VOICES if not (adir / (pre + n)).exists()]
     if args.limit:
         todo = todo[: args.limit]
@@ -111,6 +129,8 @@ def main():
                     it[key] = "n-" + n
                 if (adir / ("s-" + n)).exists():
                     it[skey] = "s-" + n
+    if scenes:
+        spath.write_text(json.dumps(scenes, ensure_ascii=False, indent=1), encoding="utf-8")
     wpath.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("words.json 갱신 완료")
 

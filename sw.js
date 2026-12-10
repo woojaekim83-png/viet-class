@@ -1,7 +1,7 @@
 // 오프라인 지원: 화면 파일은 캐시 우선, words.json은 네트워크 우선, 음성 파일은 처음 들을 때 캐시
-const CACHE = 'vc-v5';
+const CACHE = 'vc-v6';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/store.js', 'js/speak.js',
-  'js/learn.js', 'js/quiz.js', 'js/games.js', 'js/board.js', 'js/config.js', 'img/cover.jpg',
+  'js/learn.js', 'js/quiz.js', 'js/games.js', 'js/board.js', 'js/config.js', 'js/scenes.js', 'scenes.json', 'img/cover.jpg',
   'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'words.json'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return r;
   });
-  const isFresh = url.pathname.endsWith('words.json') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  const isFresh = url.pathname.endsWith('words.json') || url.pathname.endsWith('scenes.json') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   if (isFresh) {
     e.respondWith(net().catch(() => caches.match(e.request, { ignoreSearch: true })));
   } else {
