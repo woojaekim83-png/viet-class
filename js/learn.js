@@ -1,7 +1,7 @@
 import { strip, shuffle } from './core.js';
 
 const FILTERS = [
-  ['new', '🆕', '최근'], ['todo', '☐', '안 외움'], ['all', '📚', '전체'], ['scrap', '🔖', '스크랩'],
+  ['all', '📚', '전체'], ['extra', '⭐', '학습 외 중요표현'], ['scrap', '🔖', '스크랩'],
 ];
 let state = { q: '', f: 'all', mode: 'list', idx: 0, shown: 60, order: null };
 const flashList = ctx => { const l = filterWords(ctx); return state.order ? l.sort((a, b) => state.order.get(a.id) - state.order.get(b.id)) : l; };
@@ -116,8 +116,7 @@ export function render(root, ctx) {
     <input type="search" id="q" placeholder="베트남어·한국어 검색 (성조 없이도 됨: bat dau)" value="${ctx.esc(state.q)}">
     <div class="chips icons" id="chips">${FILTERS.map(([k, i, l]) => `<button class="chip ${state.f === k ? 'on' : ''}" data-f="${k}"><span>${i}</span>${l}</button>`).join('')}
       <i class="sep"></i>
-      <button class="chip ${state.mode === 'list' ? 'on' : ''}" data-mode="list"><span>📋</span>목록</button>
-      <button class="chip ${state.mode === 'flash' ? 'on' : ''}" data-mode="flash"><span>🃏</span>카드</button>
+      <button class="chip ${state.mode === 'flash' ? 'on' : ''}" id="flipmode"><span>🃏</span>카드 넘기기</button>
       <i class="sep"></i>
       <button class="chip" id="rgn"><span>📍</span>${ctx.store.get('region', 'north') === 'south' ? '남부' : '북부'}</button>
     </div>
@@ -140,11 +139,11 @@ export function render(root, ctx) {
     root.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
     draw();
   });
-  root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
-    state.mode = b.dataset.mode;
-    root.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  root.querySelector('#flipmode').addEventListener('click', e => {
+    state.mode = state.mode === 'flash' ? 'list' : 'flash';
+    e.currentTarget.classList.toggle('on', state.mode === 'flash');
     draw();
-  }));
+  });
 
   const byId = id => ctx.words.find(w => w.id === id);
   box.addEventListener('click', e => {

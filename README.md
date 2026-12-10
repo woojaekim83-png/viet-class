@@ -12,7 +12,20 @@
 - **게임**: 60초 스피드 퀴즈, 짝맞추기, 성조 듣기, 오늘의 복습
 - **순위**: 직접 정한 닉네임으로 참가. 매시 정각 게시, 매주 1~3등은 명예의 전당
 
-발음은 하노이(북부) 표준 음성입니다. 호치민 발음은 한글 표기로만 보여 줍니다.
+발음은 지역(북부/남부)을 고른 대로 나옵니다. 북부는 Microsoft 신경망 음성(edge-tts), 남부는 오프라인 모델 v-tts의 남부 여성 목소리(SF)로 만든 mp3입니다.
+
+> 남부 음성 출처: [v-tts](https://github.com/tronghieuit/v-tts) 모델 (CC BY-NC 4.0, 비영리 사용·출처 표기). 이 앱은 수업 복습용 비영리 앱입니다.
+
+## 남부 음성 만들기 (새 단어를 추가했을 때만)
+
+`python scripts/build.py`는 북부 음성만 만듭니다. 새 단어의 남부 음성이 필요하면(없으면 북부 음성으로 나옴):
+
+1. Python 3.11~3.12 설치 후 `python -m venv vtts-env`, 그 안에 `pip install torch --index-url https://download.pytorch.org/whl/cpu`, `pip install git+https://github.com/tronghieuit/v-tts.git lameenc soundfile numpy`
+2. `git clone --depth 1 -b dev https://github.com/tronghieuit/v-tts.git` (이 소스 폴더에서 실행해야 함)
+3. Windows 패치: `vtts-env/Lib/site-packages/vinorm/__init__.py` 를 `TTSnorm(text, ...)` 가 `text.lower()` 만 돌려주는 함수로 교체 (원본은 리눅스 실행 파일을 호출해서 Windows에서 안 됨)
+4. `python scripts/build_south.py --vtts <v-tts 소스 폴더>` — 없는 것만 `audio/s-*.mp3` 로 만들고 `words.json` 에 연결
+5. 모델 주소가 바뀌었으면(`HF_REPO`) v-tts README 를 확인해 `scripts/build_south.py` 의 `HF_REPO` 를 고침
+
 
 ## 수업 후 단어 추가하는 법
 

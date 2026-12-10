@@ -80,6 +80,10 @@ def merge(vocab, extras, added_map, today):
                 "audio": audio_name(say) if say else None,
                 "exAudio": audio_name(ex) if ex else None,
             })
+            # 남부 음성(scripts/build_south.py 가 만든 s-*.mp3)이 있으면 연결
+            for k, sk in (("audio", "audioS"), ("exAudio", "exAudioS")):
+                if items[-1][k] and (ROOT / "audio" / ("s-" + items[-1][k])).exists():
+                    items[-1][sk] = "s-" + items[-1][k]
     return items
 
 
