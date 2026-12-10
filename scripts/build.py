@@ -77,13 +77,13 @@ def merge(vocab, extras, added_map, today):
                 "note": row.get("note", ""), "extra": is_extra, "fixed": bool(row.get("fixed")),
                 "kind": classify(vi), "added": added_map[iid],
                 "say": say,
-                "audio": audio_name(say) if say else None,
-                "exAudio": audio_name(ex) if ex else None,
+                "audio": "n-" + audio_name(say) if say else None,
+                "exAudio": "n-" + audio_name(ex) if ex else None,
             })
-            # 남부 음성(scripts/build_south.py 가 만든 s-*.mp3)이 있으면 연결
+            # 남부 음성(scripts/build_voices.py 가 만든 s-*.mp3)이 있으면 연결
             for k, sk in (("audio", "audioS"), ("exAudio", "exAudioS")):
-                if items[-1][k] and (ROOT / "audio" / ("s-" + items[-1][k])).exists():
-                    items[-1][sk] = "s-" + items[-1][k]
+                if items[-1][k] and (ROOT / "audio" / ("s-" + items[-1][k][2:])).exists():
+                    items[-1][sk] = "s-" + items[-1][k][2:]
     return items
 
 
@@ -148,8 +148,10 @@ def main(argv):
     (ROOT / "words.json").write_text(
         json.dumps({"version": version, "items": items}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"words.json: 엑셀 {len(vocab)}개 + 중요표현 {len(extras)}개 (버전 {version})")
-    if "--no-audio" not in argv:
-        make_audio(items)
+    # 음성(북부 n-*.mp3·남부 s-*.mp3)은 v-tts로 만든다: python scripts/build_voices.py --vtts <v-tts 폴더>
+    missing = sum(1 for it in items for k in ("audio", "exAudio") if it[k] and not (ROOT / "audio" / it[k]).exists())
+    if missing:
+        print(f"※ 새 음성 파일 {missing}개가 필요합니다 → scripts/build_voices.py 를 실행하세요")
 
 
 if __name__ == "__main__":

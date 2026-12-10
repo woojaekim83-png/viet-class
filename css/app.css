@@ -178,3 +178,4 @@ input:focus { outline: 2px solid var(--primary); border-color: transparent; }
 #install span { flex: 1; line-height: 1.4; }
 #install .btn { padding: 7px 14px; }
 #install .icon-btn { background: transparent; border-color: rgba(255,255,255,.3); color: #fff; min-width: 30px; height: 30px; }
+#install a.btn { text-decoration: none; padding: 7px 12px; white-space: nowrap; }

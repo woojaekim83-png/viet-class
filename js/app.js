@@ -207,9 +207,20 @@ window.addEventListener('beforeinstallprompt', e => {
   showInstall('📲 홈 화면에 앱으로 설치할 수 있어요', true);
 });
 window.addEventListener('appinstalled', () => { document.getElementById('install').hidden = true; });
+// 크롬이 아닌 곳(카카오톡·네이버 앱 안, 삼성 인터넷 등)에서 열면 '크롬에서 열기'부터 안내 → 크롬에서 열리면 위의 '설치' 버튼이 뜸
 setTimeout(() => {
   if (installEvt || standalone()) return;
-  const ua = navigator.userAgent;
-  if (/KAKAOTALK|NAVER|Line/|Instagram|FBAN|FBAV/i.test(ua)) showInstall('📲 앱으로 설치하려면 오른쪽 위 ⋯ → <b>다른 브라우저(크롬/사파리)로 열기</b> 후 설치해 주세요');
-  else if (/iPhone|iPad|iPod/i.test(ua)) showInstall('📲 앱으로 설치: 사파리 아래 <b>공유 버튼 → 홈 화면에 추가</b>');
-}, 4000);
+  const ua = navigator.userAgent, url = location.href.split('#')[0];
+  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  const inApp = /KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(ua);
+  const chromeAndroid = android && /Chrome\//.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR\//.test(ua) && !inApp;
+  if (chromeAndroid) return; // 크롬이면 설치 이벤트를 기다림
+  let href = '';
+  if (/KAKAOTALK/i.test(ua)) href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  else if (android) href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  const box = document.getElementById('install');
+  if (href) {
+    showInstall('📲 크롬에서 열면 <b>앱으로 설치</b>할 수 있어요', false);
+    if (!box.hidden) box.querySelector('span').insertAdjacentHTML('afterend', `<a class="btn" href="${href}">${/KAKAOTALK/i.test(ua) ? '브라우저에서 열기' : '크롬에서 열기'}</a>`);
+  } else if (ios) showInstall('📲 앱으로 설치: 사파리 아래 <b>공유 버튼 → 홈 화면에 추가</b>' + (inApp ? ' (지금 화면은 앱 안 브라우저라 사파리로 열어야 해요)' : ''), false);
+}, 1500);
