@@ -1,0 +1,65 @@
+name: 엑셀·표현 변경 시 단어장·음성 자동 갱신
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/vocab.xlsx'
+      - 'data/extras.json'
+      - 'data/packs.json'
+      - 'scenes.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voices
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 모델 캐시
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/v_tts
+          key: v-tts-model-v1
+
+      - name: 패키지 설치 (v-tts, CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install openpyxl lameenc soundfile numpy huggingface_hub
+          git clone --depth 1 --branch dev https://github.com/tronghieuit/v-tts "$RUNNER_TEMP/v-tts-src"
+          pip install "$RUNNER_TEMP/v-tts-src"
+          # vinorm 의 실행 파일 의존을 피하려고 소문자화만 하도록 바꾼다 (숫자는 build_voices.py 가 글자로 바꿈)
+          VN=$(python -c "import vinorm,os;print(os.path.dirname(vinorm.__file__))")
+          cat > "$VN/__init__.py" <<'PY'
+          def TTSnorm(text, punc=False, unknown=True, lower=True, rule=False):
+              t = text.strip()
+              return t.lower() if lower else t
+          PY
+          sed -i 's/^          //' "$VN/__init__.py"
+
+      - name: 엑셀 → words.json
+        run: python scripts/build.py
+
+      - name: 음성 만들기 (북부·남부)
+        run: python scripts/build_voices.py --vtts "$RUNNER_TEMP/v-tts-src"
+
+      - name: 바뀐 내용 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A words.json scenes.json audio
+          if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
+          git commit -m "자동: 단어장·음성 갱신 (엑셀/표현 변경 반영)"
+          git push
