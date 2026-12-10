@@ -173,8 +173,10 @@ async function start() {
   await minWait;
   splash.classList.add('hide');
   setTimeout(() => splash.remove(), 500);
+  await gate();
   if (!store.get('nick')) await welcome();
   updateHeader();
+  afterWelcome();
   if (ctx.words.length) go(location.hash.slice(1) || 'learn');
   board.flush();
 }
@@ -185,17 +187,46 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-// ── 앱 설치 안내 (크롬의 '앱 설치'가 안 뜨는 경우를 위해 앱 안에 설치 버튼을 둠) ──
-let installEvt = null;
+// ── 앱 설치 흐름: 카톡 링크 → 브라우저(크롬/사파리)로 열기 → 앱 설치 ──
+const ua = navigator.userAgent, pageUrl = location.href.split('#')[0];
+const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+const inApp = /KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(ua);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let installEvt = null;
+
+// 1) 카톡·네이버 등 앱 안에서 열렸으면, 닉네임보다 먼저 '브라우저에서 열기'를 크게 보여줌 (앱 안과 브라우저는 저장 공간이 달라서)
+function externalHref() {
+  if (/KAKAOTALK/i.test(ua)) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(pageUrl);
+  if (android) return 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  return '';
+}
+function gate() {
+  return new Promise(resolve => {
+    const href = externalHref();
+    if (!inApp || standalone() || sessionStorage.getItem('vc:gateSkip')) return resolve();
+    const box = document.getElementById('gate');
+    const how = ios ? '<div class="steps">① 오른쪽 아래(또는 위) <b>⋯ / 공유</b> 버튼<br>② <b>Safari로 열기</b> 선택<br>③ Safari에서 <b>공유 → 홈 화면에 추가</b></div>'
+                    : '<div class="steps">① 아래 버튼을 누르면 크롬이 열려요<br>② 크롬에서 <b>설치</b> 버튼을 누르면 앱 완성!</div>';
+    box.hidden = false;
+    box.innerHTML = `<div style="font-size:44px">📲</div><h2>앱으로 설치하고 열어요</h2>
+      <p>지금은 카톡 안의 화면이라 설치가 안 돼요.<br>브라우저로 열면 홈 화면에 앱을 만들 수 있어요.</p>
+      ${href ? `<a class="btn" href="${href}">${/KAKAOTALK/i.test(ua) ? '브라우저에서 열기' : '크롬에서 열기'}</a>` : ''}${how}
+      <button class="skip" id="gate-skip">설치 없이 여기서 계속</button>`;
+    box.querySelector('#gate-skip').onclick = () => { sessionStorage.setItem('vc:gateSkip', '1'); box.hidden = true; resolve(); };
+    // 카톡 안드로이드는 자동으로 한 번 시도 (막히면 버튼을 누르면 됨)
+    if (href && !sessionStorage.getItem('vc:gateTry')) { sessionStorage.setItem('vc:gateTry', '1'); setTimeout(() => { location.href = href; }, 400); }
+  });
+}
+
+// 2) 브라우저에서 열렸으면 설치 버튼(크롬) 또는 홈 화면 추가 안내(사파리·기타)
 function showInstall(html, withBtn) {
   const box = document.getElementById('install');
-  if (standalone() || store.get('installHide') === vnToday()) return;
+  if (standalone() || sessionStorage.getItem('vc:installHide')) return;
   box.hidden = false;
-  box.innerHTML = `<span>${html}</span>${withBtn ? '<button class="btn" id="inst-go">설치</button>' : ''}<button class="icon-btn" id="inst-x" aria-label="닫기">✕</button>`;
-  box.querySelector('#inst-x').onclick = () => { store.set('installHide', vnToday()); box.hidden = true; };
-  const go = box.querySelector('#inst-go');
-  if (go) go.onclick = async () => {
+  box.innerHTML = `<span>${html}</span>${withBtn ? '<button class="btn" id="inst-go">앱 설치</button>' : ''}<button class="icon-btn" id="inst-x" aria-label="닫기">✕</button>`;
+  box.querySelector('#inst-x').onclick = () => { sessionStorage.setItem('vc:installHide', '1'); box.hidden = true; };
+  const g = box.querySelector('#inst-go');
+  if (g) g.onclick = async () => {
     if (!installEvt) return;
     installEvt.prompt();
     await installEvt.userChoice.catch(() => {});
@@ -205,23 +236,16 @@ function showInstall(html, withBtn) {
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   installEvt = e;
-  showInstall('📲 홈 화면에 앱으로 설치할 수 있어요', true);
+  if (!document.getElementById('welcome').hidden) return; // 닉네임 정하는 중이면 끝난 뒤에 (아래 afterWelcome)
+  showInstall('📲 홈 화면에 <b>앱으로 설치</b>할 수 있어요', true);
 });
 window.addEventListener('appinstalled', () => { document.getElementById('install').hidden = true; });
-// 크롬이 아닌 곳(카카오톡·네이버 앱 안, 삼성 인터넷 등)에서 열면 '크롬에서 열기'부터 안내 → 크롬에서 열리면 위의 '설치' 버튼이 뜸
-setTimeout(() => {
-  if (installEvt || standalone()) return;
-  const ua = navigator.userAgent, url = location.href.split('#')[0];
-  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
-  const inApp = /KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(ua);
-  const chromeAndroid = android && /Chrome\//.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR\//.test(ua) && !inApp;
-  if (chromeAndroid) return; // 크롬이면 설치 이벤트를 기다림
-  let href = '';
-  if (/KAKAOTALK/i.test(ua)) href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
-  else if (android) href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-  const box = document.getElementById('install');
-  if (href) {
-    showInstall('📲 크롬에서 열면 <b>앱으로 설치</b>할 수 있어요', false);
-    if (!box.hidden) box.querySelector('span').insertAdjacentHTML('afterend', `<a class="btn" href="${href}">${/KAKAOTALK/i.test(ua) ? '브라우저에서 열기' : '크롬에서 열기'}</a>`);
-  } else if (ios) showInstall('📲 앱으로 설치: 사파리 아래 <b>공유 버튼 → 홈 화면에 추가</b>' + (inApp ? ' (지금 화면은 앱 안 브라우저라 사파리로 열어야 해요)' : ''), false);
-}, 1500);
+function afterWelcome() {
+  if (standalone() || inApp) return;
+  if (installEvt) return showInstall('📲 홈 화면에 <b>앱으로 설치</b>할 수 있어요', true);
+  setTimeout(() => {
+    if (installEvt) return showInstall('📲 홈 화면에 <b>앱으로 설치</b>할 수 있어요', true);
+    if (ios) showInstall('📲 앱으로 설치: 아래 <b>공유 버튼 → 홈 화면에 추가</b>', false);
+    else if (android) showInstall('📲 앱으로 설치: 브라우저 <b>⋮ 메뉴 → 앱 설치(홈 화면에 추가)</b>', false);
+  }, 2500);
+}

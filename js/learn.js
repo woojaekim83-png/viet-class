@@ -141,12 +141,11 @@ function renderFlash(box, ctx) {
 
 export function render(root, ctx) {
   root.innerHTML = `
-    <input type="search" id="q" placeholder="베트남어·한국어 검색 (성조 없이도 됨: bat dau)" value="${ctx.esc(state.q)}">
+    <div class="qrow"><input type="search" id="q" placeholder="검색 (성조 없이도 됨: bat dau)" value="${ctx.esc(state.q)}">
+      <button class="rgn-btn" id="rgn" aria-label="북부·남부 바꾸기">${ctx.store.get('region', 'north') === 'south' ? '📍 남부' : '📍 북부'}</button></div>
     <div class="chips icons" id="chips">${FILTERS.map(([k, i, l]) => `<button class="chip ${state.f === k ? 'on' : ''}" data-f="${k}"><span>${i}</span>${l}</button>`).join('')}
       <i class="sep"></i>
-      <button class="chip ${state.mode === 'flash' ? 'on' : ''}" id="flipmode"><span>🃏</span>카드 넘기기</button>
-      <i class="sep"></i>
-      <button class="chip" id="rgn"><span>📍</span>${ctx.store.get('region', 'north') === 'south' ? '남부' : '북부'}</button>
+      <button class="chip ${state.mode === 'flash' ? 'on' : ''}" id="flipmode"><span>⚡</span>플래시</button>
     </div>
     <div id="lbox"></div>`;
   const box = root.querySelector('#lbox');
@@ -160,7 +159,7 @@ export function render(root, ctx) {
   root.querySelector('#rgn').addEventListener('click', e => {
     const south = ctx.store.get('region', 'north') !== 'south';
     ctx.store.set('region', south ? 'south' : 'north');
-    e.currentTarget.innerHTML = '<span>📍</span>' + (south ? '남부' : '북부');
+    e.currentTarget.textContent = south ? '📍 남부' : '📍 북부';
     ctx.toast(south ? '남부(호치민) 기준으로 바꿨어요' : '북부(하노이) 기준으로 바꿨어요');
     draw();
   });
