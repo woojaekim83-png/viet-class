@@ -1,7 +1,7 @@
 import { strip, shuffle } from './core.js';
 
 const FILTERS = [
-  ['all', '📚', '전체'], ['extra', '⭐', '학습 외 중요표현'], ['scrap', '🔖', '스크랩'],
+  ['all', '📚', '수업'], ['extra', '⭐', '수업외'], ['scrap', '🔖', '스크랩'],
 ];
 let state = { q: '', f: 'all', mode: 'list', idx: 0, shown: 60, order: null };
 const flashList = ctx => { const l = filterWords(ctx); return state.order ? l.sort((a, b) => state.order.get(a.id) - state.order.get(b.id)) : l; };
@@ -65,7 +65,6 @@ export function cardHtml(w, ctx, cut, known) {
       <div class="w-acts">
         <button class="icon-btn" data-act="say" aria-label="발음 듣기">🔊</button>
         <button class="icon-btn ${scrap[w.id] ? 'on' : ''}" data-act="scrap" aria-label="스크랩">${scrap[w.id] ? '🔖' : '🏷️'}</button>
-        <button class="icon-btn ${known[w.id] ? 'on' : ''}" data-act="known" aria-label="외웠어요">✓</button>
       </div>
     </div>
     ${ex}

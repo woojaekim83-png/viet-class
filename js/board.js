@@ -33,7 +33,7 @@ export async function flush() {
 
 const hhmm = ts => new Date(ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
 const medal = r => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r);
-let tab = 'week';
+let tab = 'total';
 
 function nickForm(root, ctx, current = '') {
   root.innerHTML = `
@@ -86,7 +86,6 @@ export async function render(root, ctx) {
     </div>
     <p class="muted" id="pend"></p>
     <div class="chips" id="bt">
-      <button class="chip ${tab === 'week' ? 'on' : ''}" data-b="week">이번 주</button>
       <button class="chip ${tab === 'total' ? 'on' : ''}" data-b="total">누적</button>
       <button class="chip ${tab === 'hall' ? 'on' : ''}" data-b="hall">🏛️ 명예의 전당</button>
     </div>
@@ -97,7 +96,6 @@ export async function render(root, ctx) {
   const draw = () => {
     if (!data) return;
     const info = `<p class="muted">${hhmm(data.updatedAt)} 기준 · 다음 게시 ${hhmm(data.nextAt)} (매시 정각)</p>`;
-    if (tab === 'week') bb.innerHTML = info + rows(data.weekRows, nick, esc);
     if (tab === 'total') bb.innerHTML = info + rows(data.totalRows, nick, esc);
     if (tab === 'hall') bb.innerHTML = `<div class="hall"><h3>🏛️ 명예의 전당</h3>${data.hall.length ? data.hall.map(h => `
       <div class="wk"><small>${h.week} 주</small><div>${h.top.map(t => `${medal(t.rank)} <b>${esc(t.nick)}</b> ${t.xp} XP`).join('<br>')}</div></div>`).join('')

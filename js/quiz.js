@@ -10,6 +10,7 @@ const RANGES = [
 ];
 const N = 10;
 let range = 'all';
+let keepRange = false; // 게임의 '오늘의 복습'에서 넘어온 경우에만 범위 유지
 
 export function rangeItems(ctx, key) {
   const W = ctx.words;
@@ -31,19 +32,11 @@ function menu(root, ctx) {
   root.innerHTML = `
     <h2>퀴즈</h2>
     <p class="muted">10문제 · 정답마다 10 XP · 틀린 단어는 오답노트와 복습 일정(다음날→3일→7일→14일)에 들어갑니다.</p>
-    <div class="chips" id="rg">${RANGES.map(([k, l]) => {
-      const n = k === 'due' ? ` ${dueN}` : k === 'wrong' ? ` ${wrongN}` : '';
-      return `<button class="chip ${range === k ? 'on' : ''}" data-r="${k}">${l}${n}</button>`;
-    }).join('')}</div>
+    ${range === 'due' ? `<p class="muted">⏰ 복습할 단어 ${dueN}개로 출제합니다.</p>` : ''}
     <div class="menu">${TYPES.map(([k, t, d, c]) => `
       <button class="tile ${c}" data-t="${k}"><span class="em">${t.split(' ')[0]}</span><b>${t.split(' ').slice(1).join(' ')}</b><small>${d}</small></button>`).join('')}
       <button class="tile t-lav" data-t="mix"><span class="em">🎲</span><b>섞어서</b><small>세 가지 유형을 골고루</small></button>
     </div>`;
-  root.querySelector('#rg').addEventListener('click', e => {
-    const b = e.target.closest('[data-r]'); if (!b) return;
-    range = b.dataset.r;
-    root.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b));
-  });
   root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => run(root, ctx, b.dataset.t)));
 }
 
@@ -137,9 +130,11 @@ function run(root, ctx, type) {
 }
 
 export function render(root, ctx) {
+  if (!keepRange) range = 'all';
+  keepRange = false;
   root.onclick = null;
   menu(root, ctx);
   ctx.cleanup = () => { root.onclick = null; };
 }
 
-export function setRange(r) { range = r; }
+export function setRange(r) { range = r; keepRange = true; }

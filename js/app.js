@@ -35,7 +35,7 @@ function stats() {
 function updateHeader() {
   const s = stats();
   document.getElementById('hdr-stats').innerHTML =
-    `<button class="pill" data-tip="🔥 연속 학습 ${s.streak}일째 (오늘 포함, 하루라도 빠지면 0부터)">🔥 ${s.streak}일</button><button class="pill" data-tip="⭐ 이번 주 XP ${s.weekXp}점 (퀴즈·게임 점수, 월요일에 0으로 시작)">⭐ ${s.weekXp}</button>`;
+    `<button class="pill" data-tip="🔥 연속 학습 ${s.streak}일째 (하루라도 빠지면 0부터)">🔥${s.streak}</button><button class="pill" data-tip="⭐ 이번 주 XP ${s.weekXp}점 (월요일에 0으로 시작)">⭐${s.weekXp}</button>`;
   const nick = store.get('nick');
   const el = document.getElementById('hdr-nick');
   el.textContent = nick || '';
@@ -61,7 +61,7 @@ function welcome() {
     box.innerHTML = `
       <div class="wl-card">
         <img src="icon-192.png" alt="">
-        <h2>우리반 베트남어에 오신 걸 환영해요 👋</h2>
+        <h2>26하 내정발령에 오신 걸 환영해요 👋</h2>
         <p class="muted">순위표와 상단에 보일 <b>닉네임</b>을 정해 주세요. 실명은 받지 않아요.</p>
         <input type="text" id="wl-nick" maxlength="12" placeholder="닉네임 (2~12자)" autocomplete="off">
         <p class="muted" style="margin:14px 0 6px">어느 지역 발음으로 공부할까요? (나중에 바꿀 수 있어요)</p>
@@ -183,3 +183,33 @@ start();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// ── 앱 설치 안내 (크롬의 '앱 설치'가 안 뜨는 경우를 위해 앱 안에 설치 버튼을 둠) ──
+let installEvt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function showInstall(html, withBtn) {
+  const box = document.getElementById('install');
+  if (standalone() || store.get('installHide') === vnToday()) return;
+  box.hidden = false;
+  box.innerHTML = `<span>${html}</span>${withBtn ? '<button class="btn" id="inst-go">설치</button>' : ''}<button class="icon-btn" id="inst-x" aria-label="닫기">✕</button>`;
+  box.querySelector('#inst-x').onclick = () => { store.set('installHide', vnToday()); box.hidden = true; };
+  const go = box.querySelector('#inst-go');
+  if (go) go.onclick = async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    await installEvt.userChoice.catch(() => {});
+    installEvt = null; box.hidden = true;
+  };
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installEvt = e;
+  showInstall('📲 홈 화면에 앱으로 설치할 수 있어요', true);
+});
+window.addEventListener('appinstalled', () => { document.getElementById('install').hidden = true; });
+setTimeout(() => {
+  if (installEvt || standalone()) return;
+  const ua = navigator.userAgent;
+  if (/KAKAOTALK|NAVER|Line/|Instagram|FBAN|FBAV/i.test(ua)) showInstall('📲 앱으로 설치하려면 오른쪽 위 ⋯ → <b>다른 브라우저(크롬/사파리)로 열기</b> 후 설치해 주세요');
+  else if (/iPhone|iPad|iPod/i.test(ua)) showInstall('📲 앱으로 설치: 사파리 아래 <b>공유 버튼 → 홈 화면에 추가</b>');
+}, 4000);
