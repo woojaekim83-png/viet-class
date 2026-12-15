@@ -4,7 +4,7 @@
     python scripts/build.py            # words.json + 새 음성 파일 생성
     python scripts/build.py --no-audio # 음성 생성 건너뛰기
 """
-import asyncio, datetime, hashlib, json, pathlib, sys
+import asyncio, datetime, hashlib, json, pathlib, re, sys
 
 import openpyxl
 
@@ -15,6 +15,23 @@ FIX_COLOR = "FFF2CC"
 
 def _s(v):
     return str(v).strip() if v is not None else ""
+
+
+# 엑셀은 개인 작업 파일이라, 엑셀 자체를 가리키는 메모는 함께 쓰는 앱에 보이지 않게 뺀다.
+#  - '[철자] laut → luật' : 엑셀 오타를 고친 기록
+#  - '위 29행과 같은 단어' : 엑셀 행 번호
+#  - '[수정] ' : 엑셀 내용을 고쳤다는 표시 (뒤의 설명은 학습 내용이라 남김)
+_NOTE_DROP = [
+    re.compile(r"\[철자\][^.·]*[.·]?\s*"),
+    re.compile(r"(?:위|아래)?\s*\d+\s*(?:행|번)[과와이에의]?\s*같은[^.·]*[.·]?\s*"),
+    re.compile(r"\[수정\]\s*"),
+]
+
+
+def clean_note(note):
+    for p in _NOTE_DROP:
+        note = p.sub("", note)
+    return note.strip(" ·")
 
 
 def read_vocab(path):
@@ -36,7 +53,7 @@ def read_vocab(path):
             "means": [m for m in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if m and not m.startswith("성조")],
             "ex": _s(ws.cell(r, 8).value),
             "exKo": _s(ws.cell(r, 9).value),
-            "note": " · ".join(x for x in [_s(ws.cell(r, 10).value)] + [t for t in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if t.startswith("성조")] if x),
+            "note": " · ".join(x for x in [clean_note(_s(ws.cell(r, 10).value))] + [t for t in (_s(ws.cell(r, c).value) for c in (5, 6, 7)) if t.startswith("성조")] if x),
             "fixed": fixed,
         })
     return out

@@ -62,3 +62,17 @@ def test_merge_ids_added_and_extras():
     assert items[1]["added"] == "2026-12-09"
     assert items[2]["extra"] is True and items[0]["extra"] is False
     assert added["chú#2"] == "2026-12-09"
+
+
+def test_clean_note_drops_excel_references():
+    assert build.clean_note("[철자] laut → luật") == ""
+    assert build.clean_note("[철자] ben → bệnh. gần đây = 이 근처") == "gần đây = 이 근처"
+    assert build.clean_note("위 29행과 같은 단어. rộng = 넓다") == "rộng = 넓다"
+    assert build.clean_note("[수정] 박사는 tiến sĩ. bị ốm = 아프다") == "박사는 tiến sĩ. bị ốm = 아프다"
+    assert build.clean_note("thường + 동사 = 보통 ~하다") == "thường + 동사 = 보통 ~하다"
+    assert build.clean_note("mất = (시간·돈이) 들다, 걸리다") == "mất = (시간·돈이) 들다, 걸리다"
+
+
+def test_read_vocab_cleans_note(tmp_path):
+    p = make_xlsx(tmp_path, [[1, "luật sư", "루엇 쓰", "룩 스", "변호사", None, None, None, None, "[철자] laut → luật"]])
+    assert build.read_vocab(p)[0]["note"] == ""
