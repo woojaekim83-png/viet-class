@@ -40,18 +40,38 @@ function menu(root, ctx) {
   root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => run(root, ctx, b.dataset.t)));
 }
 
-// '전체' 범위에서는 최근 추가한 단어를 약 60% 비율로 먼저·많이 섞어 낸다 (pop()으로 뒤에서 꺼내므로 뒤집어 반환)
+// 최근 추가한 단어를 약 60% 비율로 앞쪽에 섞은 순서 (퀴즈 '전체' 범위와 게임에서 사용)
 const RECENT_SHARE = 0.6;
-function weightedPool(ctx, items) {
-  const recent = range === 'all' ? rangeItems(ctx, 'new') : [];
-  if (recent.length < 3 || recent.length === items.length) return shuffle(items);
+export function recentMix(ctx, items) {
+  const recent = rangeItems(ctx, 'new');
   const ids = new Set(recent.map(x => x.id));
-  const rs = shuffle(recent), os = shuffle(items.filter(x => !ids.has(x.id)));
+  const rs = shuffle(items.filter(x => ids.has(x.id))), os = shuffle(items.filter(x => !ids.has(x.id)));
+  if (rs.length < 3 || !os.length) return shuffle(items);
   const out = [];
   while (rs.length || os.length) {
     out.push(rs.length && (Math.random() < RECENT_SHARE || !os.length) ? rs.shift() : os.shift());
   }
-  return out.reverse();
+  return out;
+}
+
+// pop()으로 뒤에서 꺼내므로 뒤집어 반환
+function weightedPool(ctx, items) {
+  return range === 'all' ? recentMix(ctx, items).reverse() : shuffle(items);
+}
+
+// 퀴즈·게임에서 답을 보여 줄 때 붙이는 스크랩 버튼 (학습 화면과 같은 'scrap' 기록을 씀)
+export function scrapBtn(ctx, w) {
+  const on = !!ctx.store.get('scrap', {})[w.id];
+  return `<button class="icon-btn ${on ? 'on' : ''}" data-scrap="${ctx.esc(w.id)}" aria-label="스크랩">${on ? '🔖' : '🏷️'}</button>`;
+}
+export function handleScrap(ctx, e) {
+  const b = e.target.closest('[data-scrap]'); if (!b) return false;
+  const scrap = ctx.store.get('scrap', {}), id = b.dataset.scrap;
+  if (scrap[id]) delete scrap[id]; else scrap[id] = 1;
+  ctx.store.set('scrap', scrap);
+  b.classList.toggle('on', !!scrap[id]); b.textContent = scrap[id] ? '🔖' : '🏷️';
+  ctx.toast(scrap[id] ? '스크랩했어요 🔖 (학습 > 스크랩에서 다시 보기)' : '스크랩을 뺐어요');
+  return true;
 }
 
 function buildQuestions(ctx, type) {
@@ -96,6 +116,7 @@ function run(root, ctx, type) {
   };
 
   root.onclick = e => {
+    if (handleScrap(ctx, e)) return;
     const x = e.target.closest('[data-x]');
     const q = qs[i];
     if (x) {
@@ -115,7 +136,7 @@ function run(root, ctx, type) {
     ctx.markResult(q.item, ok);
     ctx.speak(q.item, { which: q.type === 'ex2ko' ? 'ex' : 'word' });
     root.querySelector('#after').innerHTML = `
-      <div class="card" style="margin-top:12px"><b>${esc(q.item.vi)}</b> — ${esc(q.item.means.join(' · '))}
+      <div class="card" style="margin-top:12px"><div class="row between"><span><b>${esc(q.item.vi)}</b> — ${esc(q.item.means.join(' · '))}</span>${scrapBtn(ctx, q.item)}</div>
         ${q.item.note ? `<div class="w-note">💡 ${esc(q.item.note)}</div>` : ''}</div>
       <button class="btn block" data-x="next">${i + 1 < qs.length ? '다음 문제' : '결과 보기'}</button>`;
   };
@@ -128,10 +149,11 @@ function run(root, ctx, type) {
       <p>+${xp} XP ${correct === qs.length ? '🎉 만점!' : correct >= qs.length * 0.7 ? '👍 잘했어요!' : '💪 오답노트로 다시!'}</p></div>
       ${wrongItems.length ? `<h3>틀린 단어</h3><div class="wrong-list">${wrongItems.map(w => `
         <div class="card row between"><div><b>${esc(w.vi)}</b> <span class="muted">${esc(w.means.join(' · '))}</span></div>
-        <button class="icon-btn" data-say="${esc(w.id)}">🔊</button></div>`).join('')}</div>` : ''}
+        <span><button class="icon-btn" data-say="${esc(w.id)}">🔊</button> ${scrapBtn(ctx, w)}</span></div>`).join('')}</div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn sec" data-x2="menu" style="flex:1">퀴즈 목록</button>
       <button class="btn" data-x2="again" style="flex:1">한 번 더</button></div>`;
     root.onclick = e => {
+      if (handleScrap(ctx, e)) return;
       const s = e.target.closest('[data-say]');
       if (s) return ctx.speak(ctx.words.find(w => w.id === s.dataset.say));
       const x = e.target.closest('[data-x2]');

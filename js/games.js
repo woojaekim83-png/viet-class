@@ -1,5 +1,5 @@
 import { makeQuestion, shuffle, toneVariants, strip } from './core.js';
-import { setRange, rangeItems } from './quiz.js';
+import { setRange, rangeItems, recentMix, scrapBtn, handleScrap } from './quiz.js';
 import * as scenes from './scenes.js';
 
 let timers = [];
@@ -86,9 +86,11 @@ function speed(root, ctx) {
     <div class="row between" style="margin:10px 0"><span class="timer" id="tm">60</span><span id="sc" style="font-weight:700">0점</span><span class="combo" id="cb"></span></div>
     <div class="progress"><i id="bar" style="width:100%"></i></div>
     <div id="qa"></div>`;
+  let queue = [];
   const next = () => {
     const t = Math.random() < 0.5 ? 'vi2mean' : 'mean2vi';
-    q = makeQuestion(t, ctx.words);
+    if (!queue.length) queue = recentMix(ctx, ctx.words);
+    q = makeQuestion(t, ctx.words, Math.random, queue.shift());
     locked = false;
     root.querySelector('#qa').innerHTML = `<div class="q-prompt">${esc(q.prompt)}</div>
       <div class="choices">${q.choices.map(c => `<button class="choice" data-id="${esc(c.id)}">${esc(c.label)}</button>`).join('')}</div>`;
@@ -128,7 +130,7 @@ function speed(root, ctx) {
 function memory(root, ctx) {
   const { esc } = ctx;
   const PAIRS = 6;
-  const cand = shuffle(ctx.words.filter(w => w.means[0].length <= 10 && w.vi.length <= 16));
+  const cand = recentMix(ctx, ctx.words.filter(w => w.means[0].length <= 10 && w.vi.length <= 16));
   const picked = [], seenM = new Set();
   for (const w of cand) {
     const m = strip(w.means[0]);
@@ -175,7 +177,7 @@ function memory(root, ctx) {
 function tone(root, ctx) {
   const { esc } = ctx;
   const ROUNDS = 10;
-  const pool = shuffle(ctx.words.filter(w => w.audio && !/\s/.test(w.say || '') && (w.say || '').length >= 2 && toneVariants(w.say).length >= 4));
+  const pool = recentMix(ctx, ctx.words.filter(w => w.audio && !/\s/.test(w.say || '') && (w.say || '').length >= 2 && toneVariants(w.say).length >= 4));
   if (pool.length < 4) return ctx.toast('성조 게임에 쓸 단어가 부족해요');
   let i = 0, right = 0, locked = false;
   const show = () => {
@@ -191,6 +193,7 @@ function tone(root, ctx) {
     ctx.speak(w);
     root.onclick = e => {
       if (e.target.closest('[data-back]')) { root.onclick = null; return menu(root, ctx); }
+      if (handleScrap(ctx, e)) return;
       if (e.target.closest('[data-play]')) return ctx.speak(w);
       if (e.target.closest('[data-slow]')) return ctx.speak(w, { slow: true });
       if (e.target.closest('[data-next]')) { i++; return i < ROUNDS ? show() : endScreen(root, ctx, '성조 듣기', `<p>${ROUNDS}문제 중 ${right}개 정답</p>`, right * 10, () => tone(root, ctx)); }
@@ -201,7 +204,7 @@ function tone(root, ctx) {
       ctx.markResult(w, ok);
       root.querySelectorAll('.choice').forEach(c => { c.disabled = true; if (c.dataset.v === w.say) c.classList.add('ok'); });
       if (!ok) b.classList.add('bad');
-      root.querySelector('#after').innerHTML = `<div class="card" style="margin-top:12px"><b>${esc(w.vi)}</b> — ${esc(w.means.join(' · '))}</div>
+      root.querySelector('#after').innerHTML = `<div class="card row between" style="margin-top:12px"><span><b>${esc(w.vi)}</b> — ${esc(w.means.join(' · '))}</span>${scrapBtn(ctx, w)}</div>
         <button class="btn block" data-next>${i + 1 < ROUNDS ? '다음' : '결과 보기'}</button>`;
     };
   };
