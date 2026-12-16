@@ -31,13 +31,15 @@ jobs:
       - name: 모델 캐시
         uses: actions/cache@v4
         with:
-          path: ~/.cache/v_tts
-          key: v-tts-model-v1
+          path: |
+            ~/.cache/v_tts
+            ~/.cache/huggingface
+          key: v-tts-model-v2
 
       - name: 패키지 설치 (v-tts, CPU torch)
         run: |
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install openpyxl lameenc soundfile numpy huggingface_hub
+          pip install openpyxl lameenc soundfile numpy huggingface_hub librosa transformers
           git clone --depth 1 --branch dev https://github.com/tronghieuit/v-tts "$RUNNER_TEMP/v-tts-src"
           pip install "$RUNNER_TEMP/v-tts-src"
           # vinorm 의 실행 파일 의존을 피하려고 소문자화만 하도록 바꾼다 (숫자는 build_voices.py 가 글자로 바꿈)
@@ -52,8 +54,8 @@ jobs:
       - name: 엑셀 → words.json
         run: python scripts/build.py
 
-      - name: 음성 만들기 (북부·남부)
-        run: python scripts/build_voices.py --vtts "$RUNNER_TEMP/v-tts-src"
+      - name: 음성 만들기 (북부·남부, 성조 점검: 단어는 음높이, 예문은 받아쓰기로 확인해 가장 잘 맞는 녹음을 고름)
+        run: python scripts/build_voices.py --vtts "$RUNNER_TEMP/v-tts-src" --asr
 
       - name: 바뀐 내용 올리기
         run: |

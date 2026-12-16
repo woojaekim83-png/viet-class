@@ -66,8 +66,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vtts", required=True, help="v-tts 소스 폴더 (infer.py 가 있는 곳)")
     ap.add_argument("--limit", type=int, default=0, help="시험용: 앞의 N개만")
+    ap.add_argument("--tries", type=int, default=6, help="단어 음성을 최대 몇 번 만들어 성조가 가장 잘 맞는 것을 고를지")
+    ap.add_argument("--recheck", action="store_true",
+                    help="이미 있는 단어 음성도 성조를 점검해, 틀린 것은 다시 만들어 더 나을 때만 바꾼다")
+    ap.add_argument("--asr", action="store_true",
+                    help="예문도 받아쓰기(Whisper)로 성조를 점검 (transformers 필요). --recheck 와 함께 쓰면 기존 예문도 점검")
     args = ap.parse_args()
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import tonecheck
     os.chdir(args.vtts)
     sys.path.insert(0, args.vtts)
     import lameenc
@@ -81,10 +88,13 @@ def main():
 
     base = lambda n: n[2:] if n[:2] in ("n-", "s-") else n
     jobs = {}
+    words = set()  # 단어 음성 파일 이름 (성조 점검 대상: 짧아서 v-tts 가 성조를 자주 틀림)
     for it in data["items"]:
         for key, text in (("audio", it.get("say")), ("exAudio", it.get("ex"))):
             if it.get(key) and text:
                 jobs[base(it[key])] = text
+                if key == "audio":
+                    words.add(base(it[key]))
 
     # 상황극(scenes.json)의 모든 대사도 같은 방식으로: 대사마다 해시 h 를 기록
     spath = ROOT / "scenes.json"
@@ -104,22 +114,74 @@ def main():
             jobs[line["h"]] = line["vi"]
 
     todo = [(pre, spk, n, t) for n, t in jobs.items() for pre, spk in VOICES if not (adir / (pre + n)).exists()]
+    if args.recheck:  # 이미 있는 단어 음성 중 성조가 틀린 것
+        import librosa
+        for n in sorted(words):
+            for pre, spk in VOICES:
+                f = adir / (pre + n)
+                if f.exists():
+                    y, sr0 = librosa.load(str(f), sr=16000)
+                    r = tonecheck.check(y, sr0, jobs[n])
+                    if r["ok"] < r["checked"]:
+                        todo.append((pre, spk, n, jobs[n], r))
+        if args.asr:  # 기존 예문: 성조가 다르게 들린 음절이 있는 것
+            for n, t in jobs.items():
+                if n in words:
+                    continue
+                for pre, spk in VOICES:
+                    f = adir / (pre + n)
+                    if f.exists():
+                        y, sr0 = librosa.load(str(f), sr=16000)
+                        r = tonecheck.asr_check(y, sr0, t)
+                        if r["bad"]:
+                            todo.append((pre, spk, n, t, r))
     if args.limit:
         todo = todo[: args.limit]
-    print(f"음성: 단어·예문 {len(jobs)}개 x 2지역, 새로 만들 것 {len(todo)}개", flush=True)
+    print(f"음성: 단어·예문 {len(jobs)}개 x 2지역, 만들 것 {len(todo)}개", flush=True)
 
-    for i, (pre, spk, name, text) in enumerate(todo, 1):
+    def synth(text, spk):
         audio, sr = tts.synthesize(spell_numbers(text), speaker=spk)
-        a = np.asarray(audio, dtype=np.float32).reshape(-1)
+        return np.asarray(audio, dtype=np.float32).reshape(-1), int(sr)
+
+    def save(path, a, sr):
         pcm = (np.clip(a, -1, 1) * 32767).astype("<i2").tobytes()
         enc = lameenc.Encoder()
         enc.set_bit_rate(48)
-        enc.set_in_sample_rate(int(sr))
+        enc.set_in_sample_rate(sr)
         enc.set_channels(1)
         enc.set_quality(2)
-        (adir / (pre + name)).write_bytes(bytes(enc.encode(pcm)) + bytes(enc.flush()))
+        path.write_bytes(bytes(enc.encode(pcm)) + bytes(enc.flush()))
+
+    fixed, still = 0, []
+    for i, job in enumerate(todo, 1):
+        pre, spk, name, text = job[:4]
+        old = job[4] if len(job) > 4 else None  # --recheck 로 들어온 기존 파일의 점검 결과
+        check = tonecheck.check if name in words else (tonecheck.asr_check if args.asr else None)
+        if check is None:
+            save(adir / (pre + name), *synth(text, spk))
+        else:
+            best = None
+            for _ in range(max(1, args.tries)):
+                a, sr = synth(text, spk)
+                r = check(a, sr, text)
+                if best is None or tonecheck.better(r, best[2]):
+                    best = (a, sr, r)
+                if r["ok"] == r["checked"] and not r["bad"]:
+                    break
+            if old is None or tonecheck.better(best[2], old):
+                save(adir / (pre + name), best[0], best[1])
+                fixed += old is not None
+            r = best[2] if old is None or tonecheck.better(best[2], old) else old
+            if r["bad"]:
+                still.append(f"{pre}{name} {text} ({', '.join(r['bad'])})")
         if i % 25 == 0 or i == len(todo):
             print(f"  {i}/{len(todo)}", flush=True)
+    if args.recheck:
+        print(f"성조 점검: 다시 만들어 바꾼 음성 {fixed}개")
+    if still:
+        print(f"※ {args.tries}번 만들어도 성조 점검을 다 통과하지 못한 음성 {len(still)}개 (가장 나은 것을 남김):")
+        for x in still:
+            print("   ", x)
 
     for it in data["items"]:
         for key, skey in (("audio", "audioS"), ("exAudio", "exAudioS")):
