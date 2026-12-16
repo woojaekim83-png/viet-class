@@ -40,14 +40,28 @@ function menu(root, ctx) {
   root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => run(root, ctx, b.dataset.t)));
 }
 
+// '전체' 범위에서는 최근 추가한 단어를 약 60% 비율로 먼저·많이 섞어 낸다 (pop()으로 뒤에서 꺼내므로 뒤집어 반환)
+const RECENT_SHARE = 0.6;
+function weightedPool(ctx, items) {
+  const recent = range === 'all' ? rangeItems(ctx, 'new') : [];
+  if (recent.length < 3 || recent.length === items.length) return shuffle(items);
+  const ids = new Set(recent.map(x => x.id));
+  const rs = shuffle(recent), os = shuffle(items.filter(x => !ids.has(x.id)));
+  const out = [];
+  while (rs.length || os.length) {
+    out.push(rs.length && (Math.random() < RECENT_SHARE || !os.length) ? rs.shift() : os.shift());
+  }
+  return out.reverse();
+}
+
 function buildQuestions(ctx, type) {
   const items = rangeItems(ctx, range);
   const qs = [];
   const types = type === 'mix' ? ['mean2vi', 'vi2mean', 'ex2ko'] : [type];
-  let pool = shuffle(items);
+  let pool = weightedPool(ctx, items);
   let guard = 0;
   while (qs.length < N && guard++ < 200) {
-    if (!pool.length) pool = shuffle(items);
+    if (!pool.length) pool = weightedPool(ctx, items);
     const t = types[qs.length % types.length];
     const item = pool.pop();
     if (!item) break;
