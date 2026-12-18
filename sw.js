@@ -1,8 +1,8 @@
 // 오프라인 지원: 화면 파일은 캐시 우선, words.json은 네트워크 우선, 음성 파일은 처음 들을 때 캐시
-const CACHE = 'vc-v16';
+const CACHE = 'vc-v17';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/store.js', 'js/speak.js',
   'js/learn.js', 'js/quiz.js', 'js/games.js', 'js/board.js', 'js/config.js', 'js/scenes.js', 'scenes.json', 'img/cover.jpg',
-  'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'words.json'];
+  'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'words.json', 'pwa-stats.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
