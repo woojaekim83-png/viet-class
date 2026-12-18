@@ -125,3 +125,16 @@ export function toneVariants(word) {
   });
   return [...new Set(out)];
 }
+
+// 단어(철자)에 붙은 성조 번호 0~5 (여러 음절이면 처음 나오는 성조 부호)
+export function toneOf(word) {
+  for (const ch of String(word).normalize('NFC')) {
+    const { tone } = splitTone(ch);
+    if (tone) return TONES.indexOf(tone);
+  }
+  return 0;
+}
+export const TONE_INFO = [
+  ['ngang', '평평하게'], ['sắc', '끝을 올림'], ['huyền', '낮게 내림'],
+  ['hỏi', '내렸다가 올림'], ['ngã', '꺾이며 올림'], ['nặng', '짧고 낮게 끊음'],
+];

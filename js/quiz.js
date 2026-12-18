@@ -74,6 +74,29 @@ export function handleScrap(ctx, e) {
   return true;
 }
 
+// 보기마다 붙는 작은 설명: 그 보기가 실제로 무슨 뜻인지 (답한 뒤에 보여 줌)
+function choiceSub(type, it) {
+  if (type === 'mean2vi') return it.means.join(' · ');
+  if (type === 'vi2mean') return it.vi;
+  return it.ex; // ex2ko: 이 해석이 원래 어느 베트남어 문장의 뜻인지
+}
+
+// 틀린 이유: 내가 고른 보기가 실제로는 무엇인지 정답과 나란히 보여 줌
+export function whyHtml(ctx, type, picked, answer) {
+  const { esc } = ctx;
+  const mine = type === 'mean2vi'
+    ? `내가 고른 <b>${esc(picked.vi)}</b> → 뜻: <b>${esc(picked.means.join(' · '))}</b>`
+    : type === 'vi2mean'
+      ? `내가 고른 뜻 <b>${esc(picked.means[0])}</b> → 단어: <b>${esc(picked.vi)}</b>`
+      : `내가 고른 해석 → 원래 문장: <b>${esc(picked.ex)}</b>`;
+  const right = type === 'ex2ko'
+    ? `이 문장의 핵심 단어: <b>${esc(answer.vi)}</b> (${esc(answer.means.join(' · '))})`
+    : `정답 <b>${esc(answer.vi)}</b> → 뜻: <b>${esc(answer.means.join(' · '))}</b>`;
+  return `<div class="why-box"><div class="why-h">❌ 왜 틀렸을까?</div>
+    <div class="why-row"><span>${mine}</span><span class="why-acts"><button class="icon-btn mini" data-sayid="${esc(picked.id)}" aria-label="고른 단어 듣기">🔊</button>${scrapBtn(ctx, picked)}</span></div>
+    <div class="why-row ok"><span>✅ ${right}</span></div></div>`;
+}
+
 function buildQuestions(ctx, type) {
   const items = rangeItems(ctx, range);
   const qs = [];
@@ -125,17 +148,23 @@ function run(root, ctx, type) {
       if (x.dataset.x === 'next') { i++; i < qs.length ? show() : finish(); }
       return;
     }
+    const sp = e.target.closest('[data-sayid]');
+    if (sp) return ctx.speak(ctx.words.find(w => w.id === sp.dataset.sayid));
     const b = e.target.closest('.choice');
     if (!b || b.disabled) return;
     const ok = b.dataset.id === q.answerId;
+    const picked = q.choices.find(c => c.id === b.dataset.id).item;
     root.querySelectorAll('.choice').forEach(c => {
       c.disabled = true;
       if (c.dataset.id === q.answerId) c.classList.add('ok');
+      const it = q.choices.find(x => x.id === c.dataset.id).item;
+      c.insertAdjacentHTML('beforeend', `<small class="c-sub">${esc(choiceSub(q.type, it))}</small>`);
     });
-    if (!ok) { b.classList.add('bad'); wrongItems.push(q.item); } else correct++;
+    if (!ok) { b.classList.add('bad'); wrongItems.push({ item: q.item, picked, type: q.type }); } else correct++;
     ctx.markResult(q.item, ok);
     ctx.speak(q.item, { which: q.type === 'ex2ko' ? 'ex' : 'word' });
     root.querySelector('#after').innerHTML = `
+      ${ok ? '' : whyHtml(ctx, q.type, picked, q.item)}
       <div class="card" style="margin-top:12px"><div class="row between"><span><b>${esc(q.item.vi)}</b> — ${esc(q.item.means.join(' · '))}</span>${scrapBtn(ctx, q.item)}</div>
         ${q.item.note ? `<div class="w-note">💡 ${esc(q.item.note)}</div>` : ''}</div>
       <button class="btn block" data-x="next">${i + 1 < qs.length ? '다음 문제' : '결과 보기'}</button>`;
@@ -147,8 +176,9 @@ function run(root, ctx, type) {
     root.innerHTML = `
       <div class="result"><div class="muted">정답</div><div class="score">${correct} / ${qs.length}</div>
       <p>+${xp} XP ${correct === qs.length ? '🎉 만점!' : correct >= qs.length * 0.7 ? '👍 잘했어요!' : '💪 오답노트로 다시!'}</p></div>
-      ${wrongItems.length ? `<h3>틀린 단어</h3><div class="wrong-list">${wrongItems.map(w => `
-        <div class="card row between"><div><b>${esc(w.vi)}</b> <span class="muted">${esc(w.means.join(' · '))}</span></div>
+      ${wrongItems.length ? `<h3>틀린 단어</h3><div class="wrong-list">${wrongItems.map(({ item: w, picked: p, type: t }) => `
+        <div class="card row between"><div><b>${esc(w.vi)}</b> <span class="muted">${esc(w.means.join(' · '))}</span>
+          <div class="picked">내가 고른 답: ${esc(t === 'vi2mean' ? p.means[0] : t === 'ex2ko' ? p.exKo : p.vi)} <span class="muted">→ ${esc(t === 'vi2mean' ? p.vi : t === 'ex2ko' ? p.ex : p.means.join(' · '))}</span></div></div>
         <span><button class="icon-btn" data-say="${esc(w.id)}">🔊</button> ${scrapBtn(ctx, w)}</span></div>`).join('')}</div>` : ''}
       <div class="row" style="margin-top:14px"><button class="btn sec" data-x2="menu" style="flex:1">퀴즈 목록</button>
       <button class="btn" data-x2="again" style="flex:1">한 번 더</button></div>`;

@@ -1,4 +1,4 @@
-import { makeQuestion, shuffle, toneVariants, strip } from './core.js';
+import { makeQuestion, shuffle, toneVariants, strip, toneOf, TONE_INFO } from './core.js';
 import { setRange, rangeItems, recentMix, scrapBtn, handleScrap } from './quiz.js';
 import * as scenes from './scenes.js';
 
@@ -204,7 +204,12 @@ function tone(root, ctx) {
       ctx.markResult(w, ok);
       root.querySelectorAll('.choice').forEach(c => { c.disabled = true; if (c.dataset.v === w.say) c.classList.add('ok'); });
       if (!ok) b.classList.add('bad');
-      root.querySelector('#after').innerHTML = `<div class="card row between" style="margin-top:12px"><span><b>${esc(w.vi)}</b> — ${esc(w.means.join(' · '))}</span>${scrapBtn(ctx, w)}</div>
+      const tn = v => { const [n, d] = TONE_INFO[toneOf(v)]; return `${n} · ${d}`; };
+      const same = !ok && ctx.words.find(x => x.say === b.dataset.v || x.vi === b.dataset.v);
+      const why = ok ? '' : `<div class="why-box"><div class="why-h">❌ 왜 틀렸을까?</div>
+        <div class="why-row"><span>내가 고른 <b>${esc(b.dataset.v)}</b> → 성조: <b>${tn(b.dataset.v)}</b>${same ? `<br><span class="muted">이 철자의 뜻: ${esc(same.means.join(' · '))}</span>` : ''}</span></div>
+        <div class="why-row ok"><span>✅ 들린 소리 <b>${esc(w.say)}</b> → 성조: <b>${tn(w.say)}</b><br><span class="muted">🐢 천천히 듣기로 두 성조의 차이를 다시 들어 보세요</span></span></div></div>`;
+      root.querySelector('#after').innerHTML = why + `<div class="card row between" style="margin-top:12px"><span><b>${esc(w.vi)}</b> — ${esc(w.means.join(' · '))}</span>${scrapBtn(ctx, w)}</div>
         <button class="btn block" data-next>${i + 1 < ROUNDS ? '다음' : '결과 보기'}</button>`;
     };
   };
