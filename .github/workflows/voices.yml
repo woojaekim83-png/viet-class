@@ -34,11 +34,11 @@ jobs:
           path: |
             ~/.cache/v_tts
             ~/.cache/huggingface
-          key: v-tts-model-v2
+          key: v-tts-model-v3
 
       - name: 패키지 설치 (v-tts, CPU torch)
         run: |
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch==2.15.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
           pip install openpyxl lameenc soundfile numpy huggingface_hub librosa transformers
           git clone --depth 1 --branch dev https://github.com/tronghieuit/v-tts "$RUNNER_TEMP/v-tts-src"
           pip install "$RUNNER_TEMP/v-tts-src"
