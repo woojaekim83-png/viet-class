@@ -162,6 +162,14 @@ def main(argv):
             added[k] = "2026-12-01"
         for it in items:
             it["added"] = "2026-12-01"
+    # 반대말(data/antonyms.json: 베트남어 → [반대말, 뜻]) — 엑셀을 다시 읽어도 유지되게 따로 둔다
+    antonyms = json.loads((ROOT / "data" / "antonyms.json").read_text("utf-8"))
+    for it in items:
+        ant = antonyms.get(" ".join(it["vi"].lower().split()))
+        if ant:
+            it["ant"] = {"vi": ant[0], "ko": ant[1]}
+            # 엑셀 메모의 '반대말 …' 은 반대말 줄과 겹치므로 메모에서 뺀다
+            it["note"] = re.sub(r"(반대말 [^.·]*|mua\(사다\) ↔ bán\(팔다\))[.·]?\s*", "", it["note"]).strip(" ·")
     added_path.write_text(json.dumps(added, ensure_ascii=False, indent=1), "utf-8")
     version = hashlib.sha1(json.dumps(items, ensure_ascii=False).encode()).hexdigest()[:10]
     (ROOT / "words.json").write_text(

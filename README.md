@@ -34,6 +34,7 @@
 1. 엑셀(`베트남어 공부_완성6.xlsx`)에 새 단어를 같은 형식으로 추가합니다.
 2. 그 파일을 `data/vocab.xlsx`로 덮어씁니다.
 3. 학습 외 중요표현은 `data/extras.json`에 추가합니다.
+- 반대말은 `data/antonyms.json`에 `"베트남어": ["반대말", "뜻"]` 형식으로 추가합니다. 새 형용사를 넣으면 여기에도 같이 적습니다.
 4. `python scripts/build.py` 를 실행합니다 (`words.json`과 새 발음 파일 `audio/*.mp3`이 만들어짐. 처음 들어온 날짜가 `data/added.json`에 기록되어 "최근 추가"에 표시됨).
 5. GitHub에 올리면 1~2분 뒤 앱에 반영됩니다.
 

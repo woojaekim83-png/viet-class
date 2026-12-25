@@ -166,6 +166,7 @@ function run(root, ctx, type) {
     root.querySelector('#after').innerHTML = `
       ${ok ? '' : whyHtml(ctx, q.type, picked, q.item)}
       <div class="card" style="margin-top:12px"><div class="row between"><span><b>${esc(q.item.vi)}</b> — ${esc(q.item.means.join(' · '))}</span>${scrapBtn(ctx, q.item)}</div>
+        ${q.item.ant ? `<div class="w-ant">↔ 반대말 <b>${esc(q.item.ant.vi)}</b> ${esc(q.item.ant.ko)}</div>` : ''}
         ${q.item.note ? `<div class="w-note">💡 ${esc(q.item.note)}</div>` : ''}</div>
       <button class="btn block" data-x="next">${i + 1 < qs.length ? '다음 문제' : '결과 보기'}</button>`;
   };

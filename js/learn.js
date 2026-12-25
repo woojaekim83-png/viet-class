@@ -56,6 +56,8 @@ const pronHtml = (w, region) => `
   <span class="rg ${region === 'north' ? 'on' : ''}">하노이</span> <b>${w.hn}</b>
   <span class="rg ${region === 'south' ? 'on' : ''}">호치민</span> <b>${w.hcm}</b>`;
 
+const antHtml = (w, esc) => (w.ant ? `<div class="w-ant">↔ 반대말 <b>${esc(w.ant.vi)}</b> ${esc(w.ant.ko)}</div>` : '');
+
 export function cardHtml(w, ctx, cut, known) {
   const { esc } = ctx;
   const scrap = ctx.store.get('scrap', {});
@@ -78,6 +80,7 @@ export function cardHtml(w, ctx, cut, known) {
       </div>
     </div>
     ${ex}
+    ${antHtml(w, esc)}
     ${w.note ? `<div class="w-note">💡 ${esc(w.note)}</div>` : ''}
   </div>`;
 }
@@ -129,6 +132,7 @@ function renderFlash(box, ctx) {
         <div class="face back">
           <div class="big" style="font-size:26px">${esc(w.means.join(' · '))}</div>
           <div class="w-pron" style="margin-top:8px">${pronHtml(w, ctx.store.get('region', 'north'))}</div>
+          ${antHtml(w, esc)}
           ${w.ex ? `<div style="margin-top:14px">${esc(w.ex)}<div class="muted">${esc(w.exKo)}</div></div>` : ''}
         </div>
       </div>

@@ -272,3 +272,7 @@ input:focus { outline: 2px solid var(--primary); border-color: transparent; }
 .why-row.ok { border-top: 1px dashed #f1c4c4; margin-top: 4px; padding-top: 8px; color: var(--charcoal); }
 .why-acts { display: flex; gap: 4px; flex-shrink: 0; }
 .picked { margin-top: 4px; font-size: 13px; color: var(--bad); }
+
+/* 반대말 */
+.w-ant { margin-top: 8px; font-size: 14px; color: var(--steel); }
+.w-ant b { color: var(--primary); font-weight: 600; margin: 0 4px; }
